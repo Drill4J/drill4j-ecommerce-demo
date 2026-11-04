@@ -1,0 +1,30 @@
+{
+  "projectPaths": {
+    "sourcesPath": "src/",
+    "sourceMapsPath": "dist/assets/",
+    "bundlerPrefix": "../../",
+    "ignoredSources": ["node_modules"]
+  },
+  "sources": {
+    "pattern": ["src/**/*.{ts,tsx,js,jsx}"],
+    "ignore": ["src/**/*.test.*", "src/**/*.spec.*", "src/**/*.d.ts"]
+  },
+  "bundle": {
+    "pattern": ["dist/assets/**/*.js"],
+    "ignore": []
+  },
+  "buildVersion": {
+    "pathToJson": "package.json",
+    "key": "version"
+  },
+  "analyzer": {
+    "forceJsx": true,
+    "skipGlobals": true
+  },
+  "output": {
+    "groupId": "ecommerce",
+    "appId": "frontend",
+    "agentId": "frontend",
+    "agentApiUrl": "http://js-agent:8092"
+  }
+}

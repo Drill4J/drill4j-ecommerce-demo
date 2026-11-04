@@ -1,11 +1,12 @@
 {
   "name": "frontend",
   "private": true,
-  "version": "0.0.0",
+  "version": "0.1.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "build:drill": "npm run build && js-parser -c drill4js.config.json -b $npm_package_version",
     "lint": "eslint .",
     "preview": "vite preview"
   },

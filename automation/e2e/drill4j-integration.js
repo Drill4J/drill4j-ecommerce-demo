@@ -1,8 +1,10 @@
 import path from 'path';
 import dotenv from 'dotenv';
+import { writeFileSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { randomUUID, createHash } from 'crypto';
 import { test as baseTest, request as baseRequest } from '@playwright/test';
+import { createJsCoverageCollector } from './js-coverage.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -20,13 +22,37 @@ const DRILL_API_KEY = process.env.DRILL_API_KEY?.trim();
 const DRILL_GROUP_ID = process.env.DRILL_GROUP_ID?.trim() || 'ecommerce';
 const DRILL_DASHBOARD_BASE_URL =
   process.env.DRILL_DASHBOARD_BASE_URL?.trim() || 'http://localhost:8091';
+const JS_AGENT_URL = (
+  process.env.JS_AGENT_URL?.trim() || 'http://localhost:8092'
+).replace('http://js-agent:8092', 'http://localhost:8092');
+const DRILL_BUILD_VERSION_FRONTEND =
+  process.env.DRILL_BUILD_VERSION_FRONTEND?.trim() || '0.1.0';
+const DRILL_BUILD_VERSION_AUTH =
+  process.env.DRILL_BUILD_VERSION_AUTH?.trim() ||
+  process.env.DRILL_BUILD_VERSION?.trim() ||
+  '0.1.2';
+const DRILL_BUILD_VERSION_BACKEND =
+  process.env.DRILL_BUILD_VERSION_BACKEND?.trim() ||
+  process.env.DRILL_BUILD_VERSION?.trim() ||
+  '0.2.1';
 
-const SERVICES = ['ecommerce:backend:0.2.0', 'ecommerce:auth:0.2.0'];
+const SERVICES = [
+  `ecommerce:backend:${DRILL_BUILD_VERSION_BACKEND}`,
+  `ecommerce:auth:${DRILL_BUILD_VERSION_AUTH}`,
+  `ecommerce:frontend:${DRILL_BUILD_VERSION_FRONTEND}`,
+];
 
 const originalNewContext = baseRequest.newContext.bind(baseRequest);
+const SESSION_ID_FILE = path.resolve(__dirname, '.drill-session-id');
 
 if (!process.env.DRILL_SESSION_ID?.trim()) {
   process.env.DRILL_SESSION_ID = randomUUID();
+  try {
+    // Persist for globalTeardown (separate process from workers)
+    writeFileSync(SESSION_ID_FILE, process.env.DRILL_SESSION_ID, 'utf8');
+  } catch (e) {
+    console.warn('Drill4J: could not persist session id:', e?.message || e);
+  }
   if (DRILL_API_KEY) {
     sendSessionMetadata(
       DRILL_API_URL,
@@ -69,7 +95,7 @@ export const test = baseTest.extend({
   ],
 
   forEachTest: [
-    async ({ page }, use, testInfo) => {
+    async ({ page, context }, use, testInfo) => {
       testInfo.drillTestDefinitionId = generateDefinitionId(testInfo);
       testInfo.sessionId = global.drill.sessionId;
       testInfo.drillTestLaunchId = randomUUID();
@@ -84,9 +110,25 @@ export const test = baseTest.extend({
         },
       });
 
+      const jsCoverage = createJsCoverageCollector({
+        jsAgentUrl: JS_AGENT_URL,
+        groupId: DRILL_GROUP_ID,
+        appId: 'frontend',
+        buildVersion: DRILL_BUILD_VERSION_FRONTEND,
+      });
+      await jsCoverage.start(context);
+      // Ensure the primary page is armed even if it existed before the listener
+      await jsCoverage.armPage(page);
+
       try {
         await use();
       } finally {
+        await jsCoverage.stopAndUpload({
+          sessionId: testInfo.sessionId,
+          testId: testInfo.drillTestLaunchId,
+        });
+        jsCoverage.dispose(context);
+
         if (DRILL_API_KEY) {
           await sendTestMetadata(
             DRILL_API_URL,
@@ -130,6 +172,11 @@ async function sendSessionMetadata(apiAddress, apiKey, groupId, sessionId, testT
     groupId,
     testTaskId,
     startedAt: new Date().toISOString(),
+    builds: [
+      { appId: 'auth', buildVersion: DRILL_BUILD_VERSION_AUTH },
+      { appId: 'backend', buildVersion: DRILL_BUILD_VERSION_BACKEND },
+      { appId: 'frontend', buildVersion: DRILL_BUILD_VERSION_FRONTEND },
+    ],
   };
 
   await sendHttpRequest('put', `${apiAddress}/data-ingest/sessions`, payload, {

@@ -108,7 +108,8 @@ services:
       # These are upstream URLs as seen from inside the frontend container.
       API_BASE_URL: ${API_BASE_URL:-http://backend:8080/api/v1}
       AUTH_BASE_URL: ${AUTH_BASE_URL:-http://auth:8081/api/v1/auth}
-      JS_AGENT_URL: ${JS_AGENT_URL:-http://js-agent:8092}
+      # In-container DNS only. Host .env often sets localhost for Playwright; that breaks AST upload here.
+      JS_AGENT_URL: http://js-agent:8092
       DRILL_GROUP_ID: ${DRILL_GROUP_ID:-ecommerce}
       DRILL_APP_ID_FRONTEND: frontend
       DRILL_BUILD_VERSION_FRONTEND: ${DRILL_BUILD_VERSION_FRONTEND:-0.1.0}

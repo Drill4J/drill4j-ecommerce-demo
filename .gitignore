@@ -38,3 +38,10 @@ CLAUDE.md
 .replay-worktree/
 .replay-compose.override.yml
 scripts/logs/
+
+# Local Drill / parser / e2e debug noise
+.tmp-*/
+automation/e2e/_*.json
+example_app/frontend/build-info.json
+example_app/frontend/drill-ingest/
+*.tsbuildinfo

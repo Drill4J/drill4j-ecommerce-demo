@@ -11,7 +11,8 @@ services:
       - "8091:8080"
 
   drill-admin:
-    image: ghcr.io/drill4j/admin:${DRILL_ADMIN_BACKEND_VERSION}
+    # Local builds use drill4j/admin:js-converter-local; GHCR tags still work via DRILL_ADMIN_IMAGE.
+    image: ${DRILL_ADMIN_IMAGE:-drill4j/admin}:${DRILL_ADMIN_BACKEND_VERSION}
     environment:
       - DRILL_METRICS_UI_BASE_URL=${DRILL_METRICS_UI_BASE_URL}
       - DRILL_DB_PORT=5432
@@ -22,6 +23,10 @@ services:
       - DRILL_DB_PASSWORD=${POSTGRES_PASSWORD}
       - DRILL_DB_MAX_POOL_SIZE=${DRILL_ADMIN_BACKEND_DB_MAX_POOL_SIZE}
       - LOG_LEVEL=info
+      # Raw-data queue and js-unconverted-coverage topic live in Kafka (internal listener).
+      - DRILL_RAW_DATA_QUEUE_TYPE=KAFKA
+      - DRILL_KAFKA_BOOTSTRAP_SERVERS=kafka:9092
+      - DRILL_RAW_DATA_QUEUE_KAFKA_TOPIC=drill-raw-data
     healthcheck:
       test: [ "CMD", "curl", "http://localhost:8090" ]
       interval: 10s
@@ -32,6 +37,57 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
+      kafka-init:
+        condition: service_completed_successfully
+
+  # Single-node Kafka (KRaft, no ZooKeeper).
+  #  - kafka:9092                      INTERNAL listener for containers in this compose project (Admin)
+  #  - host.docker.internal:29092      EXTERNAL listener for other compose projects / host (js-converter)
+  kafka:
+    image: apache/kafka:3.8.0
+    ports:
+      - "29092:29092"
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: INTERNAL://:9092,EXTERNAL://:29092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: INTERNAL://kafka:9092,EXTERNAL://host.docker.internal:29092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: INTERNAL:PLAINTEXT,EXTERNAL:PLAINTEXT,CONTROLLER:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: INTERNAL
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "true"
+      KAFKA_MESSAGE_MAX_BYTES: 20971520
+      KAFKA_REPLICA_FETCH_MAX_BYTES: 20971520
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - drill-data-kafka:/var/lib/kafka/data
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9092 >/dev/null 2>&1"]
+      interval: 10s
+      timeout: 10s
+      retries: 20
+      start_period: 20s
+
+  kafka-init:
+    image: apache/kafka:3.8.0
+    depends_on:
+      kafka:
+        condition: service_healthy
+    restart: "no"
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        set -e
+        for topic in drill-raw-data js-unconverted-coverage; do
+          /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:9092 --create --if-not-exists             --topic "$$topic" --partitions 1 --replication-factor 1             --config max.message.bytes=20971520
+        done
+        /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:9092 --list
 
   postgres:
     image: postgres:17.0
@@ -68,4 +124,5 @@ services:
 
 volumes:
   drill-data-pg:
+  drill-data-kafka:
   agent-files:

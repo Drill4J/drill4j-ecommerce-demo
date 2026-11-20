@@ -4,7 +4,7 @@ import { writeFileSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { randomUUID, createHash } from 'crypto';
 import { test as baseTest, request as baseRequest } from '@playwright/test';
-import { createJsCoverageCollector } from './js-coverage.js';
+import { createJsCoverageCollector, fetchDrillBuildInfo } from './js-coverage.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -20,13 +20,10 @@ const DRILL_API_URL = configuredDrillApiUrl.replace(
 );
 const DRILL_API_KEY = process.env.DRILL_API_KEY?.trim();
 const DRILL_GROUP_ID = process.env.DRILL_GROUP_ID?.trim() || 'ecommerce';
+const DRILL_APP_ID_FRONTEND = process.env.DRILL_APP_ID_FRONTEND?.trim() || 'frontend';
+const E2E_BASE_URL = process.env.E2E_BASE_URL?.trim() || 'http://localhost';
 const DRILL_DASHBOARD_BASE_URL =
   process.env.DRILL_DASHBOARD_BASE_URL?.trim() || 'http://localhost:8091';
-const JS_AGENT_URL = (
-  process.env.JS_AGENT_URL?.trim() || 'http://localhost:8092'
-).replace('http://js-agent:8092', 'http://localhost:8092');
-const DRILL_BUILD_VERSION_FRONTEND =
-  process.env.DRILL_BUILD_VERSION_FRONTEND?.trim() || '0.1.0';
 const DRILL_BUILD_VERSION_AUTH =
   process.env.DRILL_BUILD_VERSION_AUTH?.trim() ||
   process.env.DRILL_BUILD_VERSION?.trim() ||
@@ -36,11 +33,18 @@ const DRILL_BUILD_VERSION_BACKEND =
   process.env.DRILL_BUILD_VERSION?.trim() ||
   '0.2.1';
 
-const SERVICES = [
-  `ecommerce:backend:${DRILL_BUILD_VERSION_BACKEND}`,
-  `ecommerce:auth:${DRILL_BUILD_VERSION_AUTH}`,
-  `ecommerce:frontend:${DRILL_BUILD_VERSION_FRONTEND}`,
-];
+/** Frontend version for dashboard links; filled after drill-build-info fetch (or left unknown). */
+let frontendBuildVersionForDashboard = 'unknown';
+
+function buildServicesList(frontendBuildVersion) {
+  return [
+    `ecommerce:backend:${DRILL_BUILD_VERSION_BACKEND}`,
+    `ecommerce:auth:${DRILL_BUILD_VERSION_AUTH}`,
+    `ecommerce:frontend:${frontendBuildVersion}`,
+  ];
+}
+
+let SERVICES = buildServicesList(frontendBuildVersionForDashboard);
 
 const originalNewContext = baseRequest.newContext.bind(baseRequest);
 const SESSION_ID_FILE = path.resolve(__dirname, '.drill-session-id');
@@ -54,13 +58,31 @@ if (!process.env.DRILL_SESSION_ID?.trim()) {
     console.warn('Drill4J: could not persist session id:', e?.message || e);
   }
   if (DRILL_API_KEY) {
-    sendSessionMetadata(
-      DRILL_API_URL,
-      DRILL_API_KEY,
-      DRILL_GROUP_ID,
-      process.env.DRILL_SESSION_ID,
-      process.env.DRILL_TEST_TASK_ID || 'playwright-tests'
-    ).catch((error) => {
+    (async () => {
+      let frontendIdentity = null;
+      try {
+        frontendIdentity = await fetchDrillBuildInfo(
+          E2E_BASE_URL,
+          DRILL_GROUP_ID,
+          DRILL_APP_ID_FRONTEND,
+        );
+        frontendBuildVersionForDashboard = frontendIdentity.buildVersion || 'unknown';
+        SERVICES = buildServicesList(frontendBuildVersionForDashboard);
+      } catch (e) {
+        console.error(
+          'Drill4J: failed to fetch drill-build-info for session metadata; frontend build omitted from session:',
+          e.message || e,
+        );
+      }
+      await sendSessionMetadata(
+        DRILL_API_URL,
+        DRILL_API_KEY,
+        DRILL_GROUP_ID,
+        process.env.DRILL_SESSION_ID,
+        process.env.DRILL_TEST_TASK_ID || 'playwright-tests',
+        frontendIdentity,
+      );
+    })().catch((error) => {
       console.error('Drill4J: error sending session metadata:', error);
     });
   } else {
@@ -111,10 +133,13 @@ export const test = baseTest.extend({
       });
 
       const jsCoverage = createJsCoverageCollector({
-        jsAgentUrl: JS_AGENT_URL,
+        // Unconverted V8 coverage goes to Admin (-> Kafka -> js-converter), not to js-agent HTTP.
+        // Build identity is fetched from <baseURL>/drill-build-info-<groupId>-<appId>.json.
+        adminApiUrl: DRILL_API_URL,
+        apiKey: DRILL_API_KEY,
         groupId: DRILL_GROUP_ID,
-        appId: 'frontend',
-        buildVersion: DRILL_BUILD_VERSION_FRONTEND,
+        appId: DRILL_APP_ID_FRONTEND,
+        baseURL: E2E_BASE_URL,
       });
       await jsCoverage.start(context);
       // Ensure the primary page is armed even if it existed before the listener
@@ -166,17 +191,32 @@ baseRequest.newContext = async (options = {}) => {
 
 export { baseRequest as request };
 
-async function sendSessionMetadata(apiAddress, apiKey, groupId, sessionId, testTaskId) {
+async function sendSessionMetadata(
+  apiAddress,
+  apiKey,
+  groupId,
+  sessionId,
+  testTaskId,
+  frontendIdentity,
+) {
+  const builds = [
+    { appId: 'auth', buildVersion: DRILL_BUILD_VERSION_AUTH },
+    { appId: 'backend', buildVersion: DRILL_BUILD_VERSION_BACKEND },
+  ];
+  if (frontendIdentity?.buildVersion || frontendIdentity?.commitSha) {
+    builds.push({
+      appId: frontendIdentity.appId || DRILL_APP_ID_FRONTEND,
+      buildVersion: frontendIdentity.buildVersion || undefined,
+      commitSha: frontendIdentity.commitSha || undefined,
+    });
+  }
+
   const payload = {
     id: sessionId,
     groupId,
     testTaskId,
     startedAt: new Date().toISOString(),
-    builds: [
-      { appId: 'auth', buildVersion: DRILL_BUILD_VERSION_AUTH },
-      { appId: 'backend', buildVersion: DRILL_BUILD_VERSION_BACKEND },
-      { appId: 'frontend', buildVersion: DRILL_BUILD_VERSION_FRONTEND },
-    ],
+    builds,
   };
 
   await sendHttpRequest('put', `${apiAddress}/data-ingest/sessions`, payload, {

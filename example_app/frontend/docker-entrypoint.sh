@@ -3,10 +3,10 @@ set -eu
 
 API_BASE_URL="${API_BASE_URL:-http://backend:8080/api/v1}"
 AUTH_BASE_URL="${AUTH_BASE_URL:-http://auth:8081/api/v1/auth}"
-JS_AGENT_URL="${JS_AGENT_URL:-http://js-agent:8092}"
-DRILL_GROUP_ID="${DRILL_GROUP_ID:-ecommerce}"
-DRILL_APP_ID_FRONTEND="${DRILL_APP_ID_FRONTEND:-frontend}"
-DRILL_BUILD_VERSION_FRONTEND="${DRILL_BUILD_VERSION_FRONTEND:-0.1.0}"
+# Drill Admin (build ingest). js-parser payloads are replayed against Admin, not js-agent.
+DRILL_API_URL="${DRILL_API_URL:-http://host.docker.internal:8090/api}"
+DRILL_API_KEY="${DRILL_API_KEY:-}"
+DRILL_INGEST_DIR="${DRILL_INGEST_DIR:-/drill/ingest}"
 
 export API_BASE_URL AUTH_BASE_URL
 
@@ -18,24 +18,52 @@ envsubst '${API_BASE_URL} ${AUTH_BASE_URL}' \
   < /etc/nginx/templates/nginx.conf.template \
   > /etc/nginx/conf.d/default.conf
 
-if [ -f /drill/build-info.json ]; then
-  echo "Uploading frontend AST to js-agent at ${JS_AGENT_URL}"
-  # Wait for js-agent
+# Admin base: accept both http://host:8090 and http://host:8090/api
+ADMIN_ROOT="$(printf '%s' "${DRILL_API_URL}" | sed -e 's#/*$##' -e 's#/api$##')"
+ADMIN_API_URL="${ADMIN_ROOT}/api"
+
+# Replays the payloads produced by js-parser (--dry) in order:
+# instance -> methods -> sourcemaps -> js-ast -> finalize (see ingest-plan.txt).
+upload_build_to_admin() {
+  plan="${DRILL_INGEST_DIR}/ingest-plan.txt"
+  while read -r method path file; do
+    [ -n "${file:-}" ] || continue
+    code="$(curl -s -o /tmp/ingest-response.txt -w '%{http_code}' \
+      -X "${method}" "${ADMIN_API_URL}${path}" \
+      -H 'Content-Type: application/json' \
+      -H "X-Api-Key: ${DRILL_API_KEY}" \
+      --data-binary "@${DRILL_INGEST_DIR}/${file}")" || code=000
+    case "${code}" in
+      2*) echo "  ${method} ${path} (${file}) -> ${code}" ;;
+      *)
+        echo "  ${method} ${path} (${file}) failed -> ${code}"
+        cat /tmp/ingest-response.txt 2>/dev/null || true
+        echo
+        return 1
+        ;;
+    esac
+  done < "${plan}"
+}
+
+if [ -f "${DRILL_INGEST_DIR}/ingest-plan.txt" ]; then
+  echo "Uploading frontend build (AST, methods, sourcemaps) to Drill Admin at ${ADMIN_API_URL}"
+  # Wait for Admin (any HTTP response means it is up)
   i=0
-  until curl -sf "${JS_AGENT_URL}/" >/dev/null 2>&1; do
+  admin_up=1
+  until curl -s -o /dev/null --max-time 3 "${ADMIN_ROOT}/"; do
     i=$((i + 1))
     if [ "$i" -gt 60 ]; then
-      echo "js-agent not reachable; continuing without AST upload"
+      echo "Drill Admin not reachable; continuing without build upload"
+      admin_up=0
       break
     fi
     sleep 2
   done
-  if curl -sf "${JS_AGENT_URL}/" >/dev/null 2>&1; then
-    curl -sf -X POST \
-      "${JS_AGENT_URL}/agents/${DRILL_APP_ID_FRONTEND}/plugins/test2code/build" \
-      -H 'Content-Type: application/json;charset=UTF-8' \
-      --data-binary @/drill/build-info.json \
-      && echo "AST upload OK" || echo "AST upload failed"
+  if [ "${admin_up}" = "1" ]; then
+    if [ -z "${DRILL_API_KEY}" ]; then
+      echo "DRILL_API_KEY is empty; Admin will likely reject the upload"
+    fi
+    upload_build_to_admin && echo "Build upload OK" || echo "Build upload failed"
   fi
 fi
 

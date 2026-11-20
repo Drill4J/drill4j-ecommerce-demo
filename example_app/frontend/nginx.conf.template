@@ -38,6 +38,13 @@ server {
         proxy_set_header X-Forwarded-Proto $scheme;
     }
 
+    # Drill FE build identity — never cache (must match the deployed bundles after a release)
+    location ~* ^/drill-build-info-.+\.json$ {
+        default_type application/json;
+        add_header Cache-Control "no-store" always;
+        try_files $uri =404;
+    }
+
     # SPA fallback — all unknown paths serve index.html
     location / {
         try_files $uri $uri/ /index.html;

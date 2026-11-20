@@ -25,6 +25,7 @@
     "groupId": "ecommerce",
     "appId": "frontend",
     "agentId": "frontend",
-    "agentApiUrl": "http://js-agent:8092"
+    "adminApiUrl": "http://host.docker.internal:8090",
+    "buildInfoDir": "dist"
   }
 }

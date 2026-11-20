@@ -73,19 +73,23 @@ services:
       retries: 5
       start_period: 15s
 
-  js-agent:
+  # Kafka consumer (no HTTP API): js-unconverted-coverage -> sourcemap/AST lookup in Admin -> drill-raw-data.
+  # Kafka and Admin live in docker/drill4j; reach them via the host-published ports.
+  js-converter:
     build:
       context: ../../../js-agent
       dockerfile: Dockerfile
-    ports:
-      - "${JS_AGENT_HOST_PORT:-8092}:8092"
     environment:
-      APP_PORT: 8092
+      JS_AGENT_MODE: converter
+      # Kafka EXTERNAL listener published by docker/drill4j (advertised as host.docker.internal:29092).
+      DRILL_KAFKA_BOOTSTRAP_SERVERS: ${DRILL_KAFKA_BOOTSTRAP_SERVERS:-host.docker.internal:29092}
+      JS_UNCONVERTED_COVERAGE_TOPIC: ${JS_UNCONVERTED_COVERAGE_TOPIC:-js-unconverted-coverage}
+      DRILL_RAW_DATA_TOPIC: ${DRILL_RAW_DATA_TOPIC:-drill-raw-data}
+      JS_CONVERTER_GROUP_ID: ${JS_CONVERTER_GROUP_ID:-js-converter}
+      # Admin is used for GET /api/raw-data/sourcemap and /api/raw-data/js-ast.
       DRILL_ADMIN_ADDRESS: ${DRILL_ADMIN_ADDRESS:-http://host.docker.internal:8090}
       DRILL_API_URL: ${DRILL_API_URL:-http://host.docker.internal:8090/api}
       DRILL_API_KEY: ${DRILL_API_KEY}
-      DRILL_ENV_ID: ${DRILL_ENV_ID:-local}
-      DRILL_TEST_TASK_ID: ${DRILL_TEST_TASK_ID:-playwright-tests}
       DEBUG: drill:*
       DEBUG_LOG_LEVEL: "4"
     extra_hosts:
@@ -101,18 +105,23 @@ services:
     depends_on:
       backend:
         condition: service_healthy
-      js-agent:
+      # Optional: the build upload goes to Admin, not to the converter.
+      js-converter:
         condition: service_started
+        required: false
     environment:
       # Used by frontend container entrypoint to generate nginx reverse-proxy config at runtime.
       # These are upstream URLs as seen from inside the frontend container.
       API_BASE_URL: ${API_BASE_URL:-http://backend:8080/api/v1}
       AUTH_BASE_URL: ${AUTH_BASE_URL:-http://auth:8081/api/v1/auth}
-      # In-container DNS only. Host .env often sets localhost for Playwright; that breaks AST upload here.
-      JS_AGENT_URL: http://js-agent:8092
+      # Entrypoint replays js-parser payloads (instance, methods, sourcemaps, js-ast, finalize) against Admin.
+      DRILL_API_URL: ${DRILL_API_URL:-http://host.docker.internal:8090/api}
+      DRILL_API_KEY: ${DRILL_API_KEY}
       DRILL_GROUP_ID: ${DRILL_GROUP_ID:-ecommerce}
       DRILL_APP_ID_FRONTEND: frontend
-      DRILL_BUILD_VERSION_FRONTEND: ${DRILL_BUILD_VERSION_FRONTEND:-0.1.0}
+      DRILL_BUILD_VERSION_FRONTEND: ${DRILL_BUILD_VERSION_FRONTEND:-0.2.0}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     restart: unless-stopped
 
 volumes:

@@ -38,7 +38,10 @@ npx playwright install chromium
 ## Run tests
 
 Expect the ecommerce stack from `docker/ecommerce` to be running
-(`FRONTEND_HOST_PORT=80` by default):
+(`FRONTEND_HOST_PORT=80` by default). Frontend build identity for JS coverage
+comes from `GET <E2E_BASE_URL>/drill-build-info-<groupId>-<appId>.json`
+(served by the FE container with `Cache-Control: no-store`). If that fetch
+fails, coverage upload is skipped and logged — tests still run.
 
 ```bash
 npm test

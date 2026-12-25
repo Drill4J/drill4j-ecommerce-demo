@@ -15,6 +15,7 @@
   },
   "devDependencies": {
     "@playwright/test": "1.54.0",
+    "@reportportal/agent-js-playwright": "^5.5.1",
     "cross-env": "^7.0.3",
     "dotenv": "^17.4.2"
   },

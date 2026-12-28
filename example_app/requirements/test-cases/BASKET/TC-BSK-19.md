@@ -4,11 +4,11 @@ title: Checkout preview and place order re-validate stock and keep the basket
 reqs: ["REQ-BSK-06"]
 priority: critical
 type: negative
-layer: unit
-mode: unit
-effort: M
+layer: api
+mode: api
+effort: L
 risk: high
-grade: Known gap: stock re-validation at preview and order placement is money-related service logic with no existing negative test; no impact data.
+grade: REQ-BSK-06 is a known gap affecting order placement, and testing it needs a basket holding more than the available stock before checking preview, place order, orders and basket (no impact data).
 ---
 
 ## Preconditions

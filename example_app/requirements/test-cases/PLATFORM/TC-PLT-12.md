@@ -4,11 +4,11 @@ title: All validation runs before any order persistence
 reqs: ["REQ-PLT-06"]
 priority: high
 type: negative
-layer: unit
-mode: unit
-effort: S
+layer: api
+mode: api
+effort: M
 risk: high
-grade: Mocked stores can show that validation failure causes no order save or basket change, which is a known gap (no impact data).
+grade: An order-creation integration test with observable order and basket stores can confirm that a validation failure saves no order and leaves the basket unchanged; REQ-PLT-06 is a known gap and no impact data is available.
 ---
 
 ## Preconditions

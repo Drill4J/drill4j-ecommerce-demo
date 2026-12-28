@@ -8,7 +8,6 @@ layer: api
 mode: api
 effort: S
 risk: medium
-automation: ["java:BasketServiceTest#updateItemQuantityShouldThrowWhenItemDoesNotExist"]
 grade: The 400 and 404 mappings for PATCH are only observable at the HTTP boundary; no impact data.
 ---
 

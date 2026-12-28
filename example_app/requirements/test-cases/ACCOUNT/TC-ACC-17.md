@@ -8,7 +8,7 @@ layer: api
 mode: api
 effort: S
 risk: high
-automation: ["java:AuthChangePasswordIntegrationTest#changePasswordShouldReturn200AndAllowSignInWithNewPassword","java:AuthServiceTest#changePasswordShouldSucceedWithValidCurrentPassword"]
+automation: ["java:AuthChangePasswordIntegrationTest#changePasswordShouldReturn200AndAllowSignInWithNewPassword"]
 grade: The response body and old-versus-new password sign-in are auth API behaviour already largely named by the integration test (REQ-ACC-03 known gap; no impact data).
 ---
 

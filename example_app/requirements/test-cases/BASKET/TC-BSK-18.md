@@ -8,7 +8,6 @@ layer: api
 mode: api
 effort: M
 risk: high
-automation: ["java:BasketServiceTest#addItemShouldAcceptQuantityWithinStockLimit"]
 grade: Known gap: the stock limit must hold across POST and PATCH, and the existing within-limit tests do not verify its enforcement; no impact data.
 ---
 

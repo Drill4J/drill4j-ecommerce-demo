@@ -4,12 +4,12 @@ title: Wishlist add logic handles new, duplicate, out-of-stock and unknown produ
 reqs: ["REQ-WSH-02"]
 priority: medium
 type: functional
-layer: unit
-mode: unit
+layer: api
+mode: api
 effort: S
 risk: medium
-automation: ["java:WishlistServiceTest#addListRemoveShouldManageUserWishlist"]
-grade: The service test covers basic add and list, but its name does not show coverage of duplicate, second-product or unknown-product handling (no impact data).
+automation: ["java:WishlistControllerWebMvcTest#wishlistCrudHappyPathShouldSucceed"]
+grade: Add behaviour is observable at the API, but the linked test's name indicates only happy-path coverage, leaving duplicate add, unknown product 999 and the title's out-of-stock scenario (which has no step) unverified; no impact data.
 ---
 
 ## Preconditions

@@ -8,7 +8,6 @@ layer: api
 mode: api
 effort: S
 risk: high
-automation: ["java:ProductServiceTest#getProductByIdShouldReturnProductWhenProductExists"]
 grade: Unauthenticated access and the exact seven-field response with its types are an HTTP contract that no existing test clearly verifies.
 ---
 

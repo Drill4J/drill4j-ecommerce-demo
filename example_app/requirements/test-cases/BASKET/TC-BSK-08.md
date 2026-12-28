@@ -4,12 +4,12 @@ title: Quantity update logic sets an absolute value and rejects values below 1
 reqs: ["REQ-BSK-03"]
 priority: high
 type: boundary
-layer: unit
-mode: unit
+layer: api
+mode: api
 effort: S
 risk: high
-automation: ["java:BasketServiceTest#updateItemQuantityShouldChangeExistingItemQuantity"]
-grade: Absolute quantity update is service logic covered by the existing test, whose name does not show the below-1 rejections; no impact data.
+automation: ["java:OrderFlowIntegrationTest#shouldUpdateBasketQuantity","java:BasketControllerWebMvcTest#updateBasketItemShouldReturnUpdatedBasket"]
+grade: Quantity updates affect totals and the linked tests cover the update path, but their names do not show that 0 or -1 is rejected (no impact data).
 ---
 
 ## Preconditions

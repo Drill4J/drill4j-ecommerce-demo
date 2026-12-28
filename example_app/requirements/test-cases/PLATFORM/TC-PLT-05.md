@@ -4,11 +4,11 @@ title: AUTH_JWT_SECRET overrides the development secret
 reqs: ["REQ-PLT-04"]
 priority: critical
 type: security
-layer: unit
-mode: unit
-effort: S
+layer: api
+mode: api
+effort: M
 risk: high
-grade: Secret override and signature verification can be tested on the token component, with the known gap leaving the target behaviour unchanged (no impact data).
+grade: Signing with an overridden secret, rejection under the default secret and the absence of a warning can be asserted in an integration test of token initialisation with log capture; REQ-PLT-04 is a known gap and no impact data is available.
 ---
 
 ## Preconditions

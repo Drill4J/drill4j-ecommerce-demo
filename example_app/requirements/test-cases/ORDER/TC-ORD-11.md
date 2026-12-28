@@ -4,11 +4,11 @@ title: Order query logic filters by owner and sorts oldest first
 reqs: ["REQ-ORD-02"]
 priority: high
 type: functional
-layer: unit
-mode: unit
-effort: S
+layer: api
+mode: api
+effort: M
 risk: high
-grade: Owner filtering and sorting are pure query logic, and the existing nonexistent-order test does not clearly cover them or foreign ownership (no impact data).
+grade: Owner filtering, oldest-first ordering and the 404 for another user's order are data-isolation behaviour observable over HTTP, and no api-layer test name clearly covers them (the generic get-order and 404-mapping tests do not check ownership); no impact data.
 ---
 
 ## Preconditions

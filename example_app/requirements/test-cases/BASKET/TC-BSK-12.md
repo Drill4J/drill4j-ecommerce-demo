@@ -4,12 +4,12 @@ title: Removing a line in the service recalculates totals and fails for an absen
 reqs: ["REQ-BSK-04"]
 priority: medium
 type: functional
-layer: unit
-mode: unit
+layer: api
+mode: api
 effort: S
 risk: medium
-automation: ["java:BasketServiceTest#removeItemShouldDeleteExistingItem","java:BasketServiceTest#removeItemShouldThrowWhenItemDoesNotExist"]
-grade: Removal and the not-found error are service logic covered by the two existing tests; no impact data.
+automation: ["java:BasketControllerWebMvcTest#removeBasketItemShouldReturnNoContent"]
+grade: Removal is verifiable over the API and the linked test covers the successful delete, but its name does not show total recalculation or the not-found error for an absent item (no impact data).
 ---
 
 ## Preconditions

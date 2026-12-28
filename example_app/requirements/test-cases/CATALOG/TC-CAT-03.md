@@ -8,7 +8,6 @@ layer: e2e
 mode: playwright
 effort: M
 risk: medium
-automation: ["java:ProductServiceTest#listProductsShouldReturnSecondPage"]
 grade: Page labels and Previous/Next states across five pages are UI behaviour under the REQ-CAT-02 known gap, and the service paging tests do not observe them.
 ---
 

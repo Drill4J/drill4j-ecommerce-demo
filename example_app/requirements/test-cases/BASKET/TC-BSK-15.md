@@ -8,7 +8,7 @@ layer: api
 mode: api
 effort: S
 risk: high
-automation: ["java:BasketControllerWebMvcTest#addBasketItemWithinStockLimitShouldReturnCreated","java:BasketServiceTest#addItemShouldMergeQuantityForSameProduct"]
+automation: ["java:BasketControllerWebMvcTest#addBasketItemWithinStockLimitShouldReturnCreated"]
 grade: The 201 response and quantity merge are covered by the existing WebMvc and service tests; no impact data.
 ---
 

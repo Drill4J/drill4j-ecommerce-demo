@@ -4,11 +4,11 @@ title: Using the development default secret logs a warning
 reqs: ["REQ-PLT-04"]
 priority: high
 type: negative
-layer: unit
-mode: unit
+layer: api
+mode: api
 effort: S
 risk: high
-grade: The default-secret warning and non-disclosure of the secret are checked by log capture at initialisation, and this is a known gap (no impact data).
+grade: An integration test with log capture can check for the default-secret WARN entry and that the secret value is not logged; this is auth-related, REQ-PLT-04 is a known gap and no impact data is available.
 ---
 
 ## Preconditions

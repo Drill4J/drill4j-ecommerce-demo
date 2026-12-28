@@ -8,7 +8,7 @@ layer: api
 mode: api
 effort: M
 risk: high
-automation: ["java:AddressControllerWebMvcTest#createAddressShouldReturnCreatedPayload","java:AddressControllerWebMvcTest#listAddressesShouldReturnPayload","java:AddressServiceTest#createShouldPersistAddressForUser","java:AddressServiceTest#listShouldReturnAddressesForUser"]
+automation: ["java:AddressControllerWebMvcTest#createAddressShouldReturnCreatedPayload","java:AddressControllerWebMvcTest#listAddressesShouldReturnPayload"]
 grade: The create, list and delete status codes and payloads sit at the HTTP boundary, and the existing tests name only create and list (per-user data; no impact data).
 ---
 

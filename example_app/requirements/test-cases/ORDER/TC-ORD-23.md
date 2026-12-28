@@ -4,7 +4,7 @@ title: Reorder rolls back all lines when one line fails
 reqs: ["REQ-ORD-04"]
 priority: critical
 type: negative
-layer: unit
+layer: api
 mode: api
 effort: L
 risk: high

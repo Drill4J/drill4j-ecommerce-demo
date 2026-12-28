@@ -8,7 +8,6 @@ layer: api
 mode: api
 effort: S
 risk: medium
-automation: ["java:BasketServiceTest#ensureNotEmptyShouldThrowWhenBasketIsEmpty"]
 grade: The 400 responses on preview and order need HTTP verification, which the basket service's empty-check test does not provide (no impact data).
 ---
 

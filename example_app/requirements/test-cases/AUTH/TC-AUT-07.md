@@ -4,11 +4,11 @@ title: Each password character-class rule is enforced with its own message
 reqs: ["REQ-AUT-02"]
 priority: high
 type: negative
-layer: unit
-mode: unit
+layer: api
+mode: api
 effort: S
 risk: high
-grade: Each character-class rule and its distinct message can be tested directly against the password policy (no impact data).
+grade: Each character-class rejection is a 400 response with its own message, best checked by a parameterized API test (no impact data).
 ---
 
 ## Preconditions

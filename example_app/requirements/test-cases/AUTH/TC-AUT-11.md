@@ -4,11 +4,11 @@ title: JWT uses HS256 with the required claims and default lifetime
 reqs: ["REQ-AUT-04"]
 priority: high
 type: functional
-layer: unit
-mode: unit
-effort: S
+layer: api
+mode: api
+effort: M
 risk: high
-grade: JWT header, claims, lifetime and signature can be decoded directly from the token issuer, with REQ-AUT-04 currently a known gap (no impact data).
+grade: JWT header, claims, lifetime and signature can be asserted deterministically in an integration test; REQ-AUT-04 is a known gap, so the target behaviour may currently fail (no impact data).
 ---
 
 ## Preconditions

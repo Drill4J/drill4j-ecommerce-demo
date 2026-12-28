@@ -4,12 +4,11 @@ title: Search logic matches name, description and category case-insensitively
 reqs: ["REQ-CAT-03"]
 priority: high
 type: functional
-layer: unit
-mode: unit
-effort: S
+layer: api
+mode: api
+effort: M
 risk: medium
-automation: ["java:ProductServiceTest#listProductsShouldReturnFilteredItemsWhenSearchMatchesName","java:ProductServiceTest#listProductsShouldBeCaseInsensitiveWhenSearching","java:ProductServiceTest#listProductsShouldFilterOnDescription","java:ProductServiceTest#listProductsShouldFilterOnCategory","java:ProductServiceTest#listProductsShouldReturnEmptyListWhenSearchMatchesNothing"]
-grade: Existing service tests cover name, case-insensitive, description, category and no-match search.
+grade: Case-insensitive matching across name, description and category is observable in the search API response and no listed test covers search (no impact data).
 ---
 
 ## Preconditions

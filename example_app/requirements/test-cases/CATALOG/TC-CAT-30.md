@@ -4,12 +4,11 @@ title: A page beyond the last page returns an empty list
 reqs: ["REQ-CAT-02"]
 priority: medium
 type: boundary
-layer: unit
-mode: unit
+layer: api
+mode: api
 effort: S
 risk: low
-automation: ["java:ProductServiceTest#listProductsShouldReturnEmptyListWhenPageIsOutOfBounds"]
-grade: Existing test covers it; no impact data.
+grade: An out-of-range page returning an empty list rather than an error is a single HTTP check of a known gap (REQ-CAT-02) with no existing coverage (no impact data).
 ---
 
 ## Preconditions

@@ -4,11 +4,11 @@ title: Blank category is treated as no filter
 reqs: ["REQ-CAT-04"]
 priority: medium
 type: boundary
-layer: unit
-mode: unit
+layer: api
+mode: api
 effort: S
-risk: low
-grade: Blank-category handling is pure filter logic under the REQ-CAT-04 known gap with a stable service seam.
+risk: medium
+grade: Blank-category handling is a known gap (REQ-CAT-04) checked at the HTTP boundary, and the known-category test is not linked because it does not clearly verify blank values (no impact data).
 ---
 
 ## Preconditions

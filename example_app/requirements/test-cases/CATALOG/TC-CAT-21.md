@@ -4,11 +4,11 @@ title: Seed catalog satisfies the documented data invariants
 reqs: ["REQ-CAT-06"]
 priority: high
 type: functional
-layer: unit
-mode: unit
-effort: S
+layer: api
+mode: api
+effort: M
 risk: medium
-grade: Seed invariants can be asserted directly on the data, and no existing test name indicates that the counts and specific products are checked.
+grade: The seed counts, ids and price need one integration test over the full catalog, and the non-empty featured-list test does not verify these invariants (no impact data).
 ---
 
 ## Preconditions

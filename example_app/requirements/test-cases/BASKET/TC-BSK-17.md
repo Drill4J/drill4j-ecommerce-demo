@@ -4,12 +4,11 @@ title: Adding an out-of-stock product is rejected
 reqs: ["REQ-BSK-05"]
 priority: high
 type: negative
-layer: unit
-mode: unit
+layer: api
+mode: api
 effort: S
 risk: medium
-automation: ["java:BasketServiceTest#addItemShouldThrowWhenProductIsOutOfStock"]
-grade: Out-of-stock rejection is service logic covered by the existing test; no impact data.
+grade: The HTTP 400, error message and unchanged basket are all observable at the API boundary, and the existing add test covers only a within-stock quantity (no impact data).
 ---
 
 ## Preconditions

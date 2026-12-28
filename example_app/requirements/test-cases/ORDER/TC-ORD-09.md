@@ -8,7 +8,7 @@ layer: api
 mode: api
 effort: S
 risk: high
-automation: ["java:OrderControllerWebMvcTest#getOrderShouldReturnOrderPayload","java:OrderServiceTest#getOrderShouldThrowWhenOrderDoesNotExist"]
+automation: ["java:OrderControllerWebMvcTest#getOrderShouldReturnOrderPayload"]
 grade: The listed test covers only the successful order payload, so the foreign and unknown id 404 isolation checks are not evidently automated (no impact data).
 ---
 

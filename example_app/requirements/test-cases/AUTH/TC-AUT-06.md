@@ -4,11 +4,11 @@ title: Password minimum length boundary of 7 and 8 characters
 reqs: ["REQ-AUT-02"]
 priority: high
 type: boundary
-layer: unit
-mode: unit
+layer: api
+mode: api
 effort: S
 risk: high
-grade: The 7/8 character boundary is pure validation logic, and no existing test name indicates that it is checked (no impact data).
+grade: The 7/8-character boundary is an auth rule observable from the registration status and message, and no listed test clearly checks it (no impact data).
 ---
 
 ## Preconditions

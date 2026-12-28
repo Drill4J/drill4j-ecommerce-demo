@@ -8,7 +8,6 @@ layer: api
 mode: api
 effort: M
 risk: medium
-automation: ["java:ProductServiceTest#listProductsShouldReturnSortedFirstPage"]
 grade: The X-Total-Count and CORS exposure headers are observable only over HTTP (REQ-CAT-02 known gap), and the service first-page test does not cover them.
 ---
 

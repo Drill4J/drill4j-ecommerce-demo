@@ -4,11 +4,11 @@ title: Password policy boundaries
 reqs: ["REQ-ACC-03"]
 priority: medium
 type: boundary
-layer: unit
-mode: unit
+layer: api
+mode: api
 effort: S
 risk: high
-grade: Length, digit and letter boundaries are pure authentication validation logic suited to a parameterised unit test (REQ-ACC-03 known gap; no impact data).
+grade: Password length and composition boundaries are auth rules best checked through the API against the target behaviour despite the known gap in REQ-ACC-03, and E2E C11 is not linked because its title indicates only a valid sign-up, not these rejection boundaries (no impact data).
 ---
 
 ## Preconditions

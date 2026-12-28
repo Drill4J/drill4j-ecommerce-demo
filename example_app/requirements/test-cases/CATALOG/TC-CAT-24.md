@@ -8,7 +8,6 @@ layer: e2e
 mode: playwright
 effort: S
 risk: medium
-automation: ["java:ProductServiceTest#getProductByIdShouldThrowNotFoundExceptionWhenProductDoesNotExist"]
 grade: The service and exception-handler tests cover only parts of the 404 mapping, not the UI error or the absence of the Add control.
 ---
 

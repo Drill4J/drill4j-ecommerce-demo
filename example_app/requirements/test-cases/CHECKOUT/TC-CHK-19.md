@@ -4,11 +4,11 @@ title: FLAT5 discount is capped at the subtotal
 reqs: ["REQ-CHK-07"]
 priority: low
 type: boundary
-layer: unit
-mode: unit
-effort: S
+layer: api
+mode: api
+effort: M
 risk: high
-grade: The FLAT5 cap is pure discount arithmetic and belongs in a unit test for the REQ-CHK-07 known gap (no impact data).
+grade: The FLAT5 cap is a money rule with a known gap, to be checked through checkout preview (no impact data; a minimum-order rule may block the low-subtotal boundaries, and no existing test name covers the cap).
 ---
 
 ## Preconditions

@@ -4,11 +4,11 @@ title: JWT lifetime and cookie max-age follow AUTH_JWT_TTL_SECONDS
 reqs: ["REQ-AUT-04"]
 priority: medium
 type: boundary
-layer: unit
-mode: unit
-effort: M
-risk: high
-grade: TTL configuration and cookie Max-Age can be checked by starting test contexts with different properties, with REQ-AUT-04 currently a known gap (no impact data).
+layer: api
+mode: api
+effort: L
+risk: medium
+grade: Checking token lifetime and cookie Max-Age needs integration contexts with different AUTH_JWT_TTL_SECONDS settings; REQ-AUT-04 is a known gap (no impact data).
 ---
 
 ## Preconditions

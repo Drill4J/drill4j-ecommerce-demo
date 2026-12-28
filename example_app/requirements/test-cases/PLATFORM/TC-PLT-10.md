@@ -4,7 +4,7 @@ title: Unexpected exceptions return the documented shape in both services
 reqs: ["REQ-PLT-05"]
 priority: medium
 type: negative
-layer: unit
+layer: api
 mode: api
 effort: M
 risk: medium

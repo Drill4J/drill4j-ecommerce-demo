@@ -8,7 +8,6 @@ layer: api
 mode: api
 effort: S
 risk: medium
-automation: ["java:ProductServiceTest#listProductsShouldFallbackToFirstPageWhenPageIsNegative","java:ProductServiceTest#listProductsShouldFallbackToDefaultPageSizeWhenRequestedSizeIsLessThanTen"]
 grade: Parameter clamping is checked at the HTTP boundary (REQ-CAT-02 known gap), and the existing service test for sizes below ten appears to expect different behaviour from the target minimum of 5.
 ---
 

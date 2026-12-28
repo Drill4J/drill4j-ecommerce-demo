@@ -4,11 +4,11 @@ title: Blank city gets the default delivery fee
 reqs: ["REQ-CHK-08"]
 priority: low
 type: boundary
-layer: unit
-mode: unit
+layer: api
+mode: api
 effort: S
 risk: high
-grade: Default-fee mapping for blank and null city is pure pricing logic (no impact data).
+grade: The default delivery fee for blank or null city affects the amount charged and is observable in checkout preview, while existing fee tests cover only a known city (no impact data).
 ---
 
 ## Preconditions

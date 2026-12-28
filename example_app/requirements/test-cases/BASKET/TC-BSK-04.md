@@ -4,12 +4,11 @@ title: Line totals, item count and subtotal are calculated correctly
 reqs: ["REQ-BSK-02"]
 priority: high
 type: functional
-layer: unit
-mode: unit
-effort: S
+layer: api
+mode: api
+effort: M
 risk: high
-automation: ["java:BasketServiceTest#calculateSubtotalShouldReturnSumOfLineTotals"]
-grade: Line total and subtotal arithmetic is pure money logic, and the existing test covers the subtotal sum; no impact data.
+grade: Money calculations are observable in the basket payload, and no listed API test name shows that line totals, item count, subtotal or the empty basket are verified (no impact data).
 ---
 
 ## Preconditions

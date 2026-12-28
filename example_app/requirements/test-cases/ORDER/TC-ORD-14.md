@@ -4,11 +4,11 @@ title: Cancellation window is enforced around 24 hours
 reqs: ["REQ-ORD-03"]
 priority: critical
 type: boundary
-layer: unit
-mode: unit
+layer: api
+mode: api
 effort: M
 risk: high
-grade: The 24-hour boundary needs a controlled clock at service level and belongs to the REQ-ORD-03 known gap (no impact data).
+grade: The 24-hour boundary on REQ-ORD-03 (known-gap) is best checked by an integration test with a controlled clock or order timestamps, and the existing cancel test does not indicate any window enforcement; no impact data.
 ---
 
 ## Preconditions

@@ -4,7 +4,7 @@ title: Order creation rolls back if basket clearing fails
 reqs: ["REQ-CHK-11"]
 priority: high
 type: negative
-layer: unit
+layer: api
 mode: api
 effort: L
 risk: high

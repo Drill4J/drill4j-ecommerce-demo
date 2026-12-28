@@ -4,11 +4,11 @@ title: Backend maps auth service 5xx responses to 503
 reqs: ["REQ-AUT-09"]
 priority: high
 type: negative
-layer: unit
-mode: unit
+layer: api
+mode: api
 effort: M
 risk: high
-grade: Stubbing the verify client is the reliable way to force 500, 502 and 503 and confirm the handler is not invoked, with REQ-AUT-09 a known gap (no impact data).
+grade: An integration test with a stubbed verify endpoint can assert the 503 mapping and that the handler is not invoked; REQ-AUT-09 is a known gap (no impact data).
 ---
 
 ## Preconditions

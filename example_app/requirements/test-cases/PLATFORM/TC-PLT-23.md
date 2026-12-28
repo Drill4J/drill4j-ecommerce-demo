@@ -4,12 +4,11 @@ title: Backend application context starts
 reqs: ["REQ-PLT-01"]
 priority: low
 type: integration
-layer: unit
-mode: unit
+layer: api
+mode: api
 effort: S
 risk: low
-automation: ["java:EcommerceApplicationTests#contextLoads"]
-grade: Existing test covers it; no impact data.
+grade: A single Spring context-load integration test covers this, and no listed test name clearly verifies backend startup; no impact data is available.
 ---
 
 ## Preconditions

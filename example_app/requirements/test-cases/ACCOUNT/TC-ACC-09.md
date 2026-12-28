@@ -4,11 +4,11 @@ title: Address field validation separates blank from minimal non-blank values
 reqs: ["REQ-ACC-02"]
 priority: medium
 type: boundary
-layer: unit
-mode: unit
+layer: api
+mode: api
 effort: S
-risk: low
-grade: Blank versus minimal non-blank values is pure field validation that a parameterised unit test can cover (no impact data).
+risk: medium
+grade: Blank versus single-character validation of the five address fields is observable at the HTTP boundary with one parameterized test, and no listed test clearly checks it (no impact data).
 ---
 
 ## Preconditions

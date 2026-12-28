@@ -8,7 +8,7 @@ layer: e2e
 mode: playwright
 effort: M
 risk: high
-automation: ["e2e:checkout-account-and-protection.spec.ts#C7 Place COD order then cancel from Account","java:OrderControllerWebMvcTest#cancelOrderShouldReturnCancelledStatus"]
+automation: ["e2e:checkout-account-and-protection.spec.ts#C7 Place COD order then cancel from Account"]
 grade: C7 covers cancelling from Account, though its title does not show the message or reload assertions needed for the REQ-ORD-03 known gap (no impact data).
 ---
 

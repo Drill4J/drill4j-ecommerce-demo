@@ -8,7 +8,6 @@ layer: api
 mode: api
 effort: M
 risk: medium
-automation: ["java:GlobalExceptionHandlerWebMvcTest#shouldMapBadRequestExceptionTo400","java:GlobalExceptionHandlerWebMvcTest#shouldMapConstraintViolationTo400","java:GlobalExceptionHandlerWebMvcTest#shouldMapMethodArgumentNotValidTo400WithFieldNames"]
 grade: These known-gap error shapes need real HTTP requests; the generic field-name handler test covers only a fragment of step 1 and is not linked, so that the other steps still get automated (no impact data).
 ---
 

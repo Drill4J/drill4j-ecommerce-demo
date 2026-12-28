@@ -8,7 +8,7 @@ layer: e2e
 mode: playwright
 effort: M
 risk: medium
-automation: ["e2e:checkout-account-and-protection.spec.ts#C8 Reorder in-stock order updates basket","java:OrderControllerWebMvcTest#reorderOrderShouldReturnBasketWithLines"]
+automation: ["e2e:checkout-account-and-protection.spec.ts#C8 Reorder in-stock order updates basket"]
 grade: Existing tests cover in-stock reorder, though their titles do not show merging with a prepopulated basket as required by the REQ-ORD-04 known gap (no impact data).
 ---
 

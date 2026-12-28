@@ -8,7 +8,6 @@ layer: api
 mode: api
 effort: S
 risk: medium
-automation: ["java:WishlistControllerWebMvcTest#wishlistCrudHappyPathShouldSucceed"]
 grade: Add behaviour is observable at the API, but the linked test's name indicates only happy-path coverage, leaving duplicate add, unknown product 999 and the title's out-of-stock scenario (which has no step) unverified; no impact data.
 ---
 

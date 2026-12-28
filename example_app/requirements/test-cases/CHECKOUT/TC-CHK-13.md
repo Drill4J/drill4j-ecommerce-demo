@@ -8,7 +8,6 @@ layer: api
 mode: api
 effort: M
 risk: high
-automation: ["java:OrderControllerWebMvcTest#previewCheckoutShouldMapRequestAndReturnPreviewPayload","java:OrderFlowIntegrationTest#previewAndPlaceWithPromoCodeShouldReduceTotal"]
 grade: Existing tests cover the preview payload and promo reduction in part, but their names do not show that repeatability or lack of side effects is verified (no impact data).
 ---
 

@@ -8,7 +8,6 @@ layer: api
 mode: api
 effort: S
 risk: high
-automation: ["java:OrderFlowIntegrationTest#shouldUpdateBasketQuantity","java:BasketControllerWebMvcTest#updateBasketItemShouldReturnUpdatedBasket"]
 grade: Quantity updates affect totals and the linked tests cover the update path, but their names do not show that 0 or -1 is rejected (no impact data).
 ---
 

@@ -8,7 +8,6 @@ layer: api
 mode: api
 effort: S
 risk: medium
-automation: ["java:WishlistControllerWebMvcTest#wishlistCrudHappyPathShouldSucceed"]
 grade: The CRUD happy-path test covers deleting a present item, but its name does not show coverage of the 404 responses for absent items (no impact data).
 ---
 

@@ -8,7 +8,6 @@ layer: api
 mode: api
 effort: S
 risk: high
-automation: ["java:OrderFlowIntegrationTest#shouldUpdateBasketQuantity","java:BasketControllerWebMvcTest#updateBasketItemShouldReturnUpdatedBasket"]
 grade: The PATCH response and persisted quantity are API behaviour covered by the existing integration and WebMvc tests; no impact data.
 ---
 

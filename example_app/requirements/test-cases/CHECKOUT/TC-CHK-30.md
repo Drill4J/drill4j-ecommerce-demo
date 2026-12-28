@@ -8,7 +8,6 @@ layer: api
 mode: api
 effort: M
 risk: high
-automation: ["java:OrderControllerWebMvcTest#placeOrderWithSavedAddressIdShouldResolveShippingAndPlace","java:OrderFlowIntegrationTest#shouldCreateListAndPlaceOrderUsingSavedAddress"]
 grade: Existing tests cover placement with a saved address, but their names do not show precedence over inline fields (no impact data).
 ---
 

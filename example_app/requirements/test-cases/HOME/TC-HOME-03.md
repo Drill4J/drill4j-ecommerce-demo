@@ -8,7 +8,6 @@ layer: api
 mode: api
 effort: M
 risk: medium
-automation: ["java:ProductControllerWebMvcTest#listFeaturedProductsShouldReturnNonEmptyPayload"]
 grade: This is an HTTP contract, and the existing test names cover a non-empty payload and featured-only filtering but not ascending id order, the minimum of 4 or full catalog set equality, so these remain potential gaps (no impact data).
 ---
 

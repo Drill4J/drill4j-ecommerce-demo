@@ -8,7 +8,6 @@ layer: api
 mode: api
 effort: M
 risk: high
-automation: ["java:OrderControllerWebMvcTest#placeOrderShouldReturnCreatedOrderPayload","java:OrderFlowIntegrationTest#shouldAddItemAndPlaceCodOrder","java:OrderFlowIntegrationTest#previewAndPlaceWithPromoCodeShouldReduceTotal"]
 grade: Existing tests cover COD placement and promo totals, but their names do not show the 2-second limit or absence of authorization text in the REQ-CHK-11 known gap (no impact data).
 ---
 

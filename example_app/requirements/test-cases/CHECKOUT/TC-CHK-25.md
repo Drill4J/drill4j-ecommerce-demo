@@ -8,7 +8,6 @@ layer: api
 mode: api
 effort: M
 risk: high
-automation: ["java:OrderFlowIntegrationTest#previewBelowMinimumShouldReturnBadRequest","java:OrderFlowIntegrationTest#placeAboveMinimumShouldSucceed"]
 grade: Existing tests cover minimum-order rejection and acceptance, but their names do not show rejection on POST /orders or an unchanged basket (no impact data).
 ---
 

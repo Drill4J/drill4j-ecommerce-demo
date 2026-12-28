@@ -8,7 +8,6 @@ layer: api
 mode: api
 effort: M
 risk: high
-automation: ["java:OrderFlowIntegrationTest#previewAndPlaceWithPromoCodeShouldReduceTotal"]
 grade: Existing tests cover a valid promo reduction, but their names do not show FLAT5, SAVE20MIN or code normalisation, with REQ-CHK-07 a known gap (no impact data).
 ---
 

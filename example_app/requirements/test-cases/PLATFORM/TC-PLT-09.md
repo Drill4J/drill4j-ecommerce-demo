@@ -8,7 +8,6 @@ layer: api
 mode: api
 effort: M
 risk: medium
-automation: ["java:GlobalExceptionHandlerWebMvcTest#shouldMapNotFoundExceptionTo404"]
 grade: The known-gap 404 shape must be checked on each resource endpoint, which the generic not-found handler test does not establish (no impact data).
 ---
 

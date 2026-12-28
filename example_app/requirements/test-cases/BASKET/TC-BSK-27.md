@@ -8,7 +8,6 @@ layer: api
 mode: api
 effort: S
 risk: medium
-automation: ["java:BasketControllerWebMvcTest#getBasketShouldReturnBasketPayload"]
 grade: Existing test covers it; no impact data.
 ---
 

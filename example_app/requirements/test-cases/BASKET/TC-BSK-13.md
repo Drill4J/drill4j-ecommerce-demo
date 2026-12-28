@@ -8,7 +8,6 @@ layer: api
 mode: api
 effort: S
 risk: medium
-automation: ["java:BasketControllerWebMvcTest#removeBasketItemShouldReturnNoContent"]
 grade: The DELETE 204 path is covered by the WebMvc test, whose name does not show the repeated-delete 404; no impact data.
 ---
 

@@ -8,7 +8,7 @@ layer: manual
 mode: playwright
 effort: M
 risk: high
-automation: ["e2e:auth.spec.ts#C10 Change password sign out and sign in with new password","java:AuthChangePasswordIntegrationTest#changePasswordShouldReturn200AndAllowSignInWithNewPassword"]
+automation: ["e2e:auth.spec.ts#C10 Change password sign out and sign in with new password"]
 grade: C10 covers the successful password change in the UI, but by its name not the wrong current password, old password rejection or basket retention (no impact data; known gaps REQ-ACC-01/03, REQ-AUT-07, REQ-BSK-07 and REQ-PLT-11).
 ---
 

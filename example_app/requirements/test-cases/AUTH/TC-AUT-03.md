@@ -8,7 +8,6 @@ layer: api
 mode: api
 effort: S
 risk: high
-automation: ["java:AuthControllerWebMvcTest#signUpShouldReturnCreatedForValidPayload"]
 grade: Existing tests cover the 201 response and token issue, but their names do not show that the cookie or the verify round trip is checked (no impact data).
 ---
 

@@ -8,7 +8,6 @@ layer: api
 mode: api
 effort: M
 risk: high
-automation: ["java:OrderFlowIntegrationTest#previewCheckoutShouldIncludeDeliveryFeeForKnownCity","java:OrderControllerWebMvcTest#previewCheckoutShouldReturnDeliveryFeeForKnownCity"]
 grade: Existing tests cover a known-city fee, but their names do not show the full city table or case and whitespace handling (no impact data).
 ---
 

@@ -8,7 +8,6 @@ layer: api
 mode: api
 effort: S
 risk: medium
-automation: ["java:ProductControllerWebMvcTest#listProductsShouldReturnFilteredBodyForKnownCategory"]
 grade: The known-category WebMvc test does not show case-insensitivity or rejection of partial and unknown values (REQ-CAT-04 known gap), so it is left unlinked.
 ---
 

@@ -8,7 +8,6 @@ layer: api
 mode: api
 effort: S
 risk: medium
-automation: ["java:BasketControllerWebMvcTest#removeBasketItemShouldReturnNoContent"]
 grade: Removal is verifiable over the API and the linked test covers the successful delete, but its name does not show total recalculation or the not-found error for an absent item (no impact data).
 ---
 

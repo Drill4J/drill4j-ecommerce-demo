@@ -61,9 +61,11 @@ function buildTmsMetadata(testInfo) {
   const cases = keys.map((key) => {
     const rp = map?.[key];
     if (map && !rp) throw new Error(`TC key ${key} (test "${testInfo.title}") is not in the TMS map; run tms-sync`);
-    return { key, ...(rp ? { id: rp.id, displayId: rp.displayId } : {}) };
+    return { key, ...(rp ? { id: rp.id, displayId: rp.displayId, reqs: rp.reqs || [] } : {}) };
   });
-  return { ...TMS_SYSTEM, ...cases[0], name: testInfo.title, cases };
+  // the (requirement, test case) pairs this test evidences: every requirement of every linked case
+  const pairs = cases.flatMap((c) => (c.reqs || []).map((req) => ({ req, key: c.key })));
+  return { ...TMS_SYSTEM, ...cases[0], name: testInfo.title, cases, pairs };
 }
 
 /** Frontend version for dashboard links; filled after drill-build-info fetch (or left unknown). */
@@ -296,7 +298,11 @@ async function sendTestMetadata(apiAddress, apiKey, groupId, sessionId, testInfo
   );
 }
 
+// The Drill4J test definition id is the NATURAL trace id: the primary test case key (e.g. TC-CHK-05). Drill4J aggregates metrics per
+// definition (not per metadata field or tag), so this makes per-case metrics and impact analysis return case keys directly.
+// Risk (accepted for now): a natural, human-chosen id instead of a generated one; keys must stay unique and stable.
 function generateDefinitionId(testInfo) {
+  if (testInfo.tms?.key) return testInfo.tms.key;
   const relativeFile = path.relative(__dirname, testInfo.file);
   const input = [...testInfo.titlePath, relativeFile]
     .map((x) => normalizePath(x))
@@ -305,8 +311,13 @@ function generateDefinitionId(testInfo) {
   return createHash('md5').update(input).digest('hex');
 }
 
+// Tags are filterable but NOT aggregated by Drill4J: they carry the requirement ids and the secondary case keys of the test.
 function getTags(testInfo) {
-  return testInfo.tags && testInfo.tags.length > 0 ? [...testInfo.tags] : [];
+  const own = testInfo.tags && testInfo.tags.length > 0 ? [...testInfo.tags] : [];
+  const cases = testInfo.tms?.cases || [];
+  const reqs = cases.flatMap((c) => c.reqs || []);
+  const secondary = cases.slice(1).map((c) => c.key);
+  return [...new Set([...own, ...reqs, ...secondary])];
 }
 
 function normalizePath(filePath) {

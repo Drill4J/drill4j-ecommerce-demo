@@ -7,8 +7,8 @@
 | Test cases | 234 (modes: playwright 104, api 110, manual-exploratory 9, deferred 11) |
 | Parked cases (mode api, nothing implements them this iteration, no gate weight; OD1) | 110 |
 | Cases with a valid mode | 234 / 234 |
-| Existing traced tests (e2e UI) | 24 (e2e 24) |
-| Existing traced tests linked to a case | 24 / 24 |
+| Existing traced tests (e2e UI) | 27 (e2e 27) |
+| Existing traced tests linked to a case | 27 / 27 |
 | Java tests (not mapped to cases or requirements by design, D13) | 70 (smoke 2, api 29, unit 39) |
 | **Exit criteria** | **PASSED** |
 
@@ -80,9 +80,9 @@
 | REQ-PLT-10 Automated test coverage | known-gap | TC-PLT-18 (manual-exploratory) | - |
 | REQ-PLT-11 Form errors are visible | known-gap | TC-JRN-02 (manual-exploratory), TC-JRN-09 (playwright), TC-JRN-11 (manual-exploratory), TC-PLT-19 (playwright), TC-PLT-20 (playwright) | `e2e:auth.spec.ts#C10 Change password sign out and sign in with new password` |
 | REQ-PLT-12 In-memory state | implemented | TC-PLT-21 (manual-exploratory) | - |
-| REQ-WSH-01 Wishlist access and scope | implemented | TC-JRN-04 (playwright), TC-JRN-06 (manual-exploratory), TC-JRN-08 (playwright), TC-WSH-01 (playwright), TC-WSH-02 (api), TC-WSH-03 (api), TC-WSH-04 (playwright) | `e2e:wishlist.spec.ts#C12 Add to wishlist open list and remove`<br>`e2e:checkout-account-and-protection.spec.ts#E2E-016 Protected routes redirect to sign-in when signed out (basket + account)`<br>`e2e:products-and-basket.spec.ts#E2E-005 Add to basket from list requires auth (redirect to sign in)`<br>`e2e:home-navigation.spec.ts#E2E-001 Home renders, featured products, navigation, and basket redirects when signed out` |
-| REQ-WSH-02 Add to wishlist | implemented | TC-JRN-04 (playwright), TC-WSH-05 (playwright), TC-WSH-06 (playwright), TC-WSH-07 (api), TC-WSH-08 (api), TC-WSH-09 (api), TC-WSH-10 (playwright) | `e2e:wishlist.spec.ts#C12 Add to wishlist open list and remove` |
-| REQ-WSH-03 List and remove | implemented | TC-JRN-04 (playwright), TC-WSH-10 (playwright), TC-WSH-11 (playwright), TC-WSH-12 (playwright), TC-WSH-13 (api) | `e2e:wishlist.spec.ts#C12 Add to wishlist open list and remove` |
+| REQ-WSH-01 Wishlist access and scope | implemented | TC-JRN-04 (playwright), TC-JRN-06 (manual-exploratory), TC-JRN-08 (playwright), TC-WSH-01 (playwright), TC-WSH-02 (api), TC-WSH-03 (api), TC-WSH-04 (playwright) | `e2e:wishlist.spec.ts#C12 Add to wishlist open list and remove`<br>`e2e:checkout-account-and-protection.spec.ts#E2E-016 Protected routes redirect to sign-in when signed out (basket + account)`<br>`e2e:products-and-basket.spec.ts#E2E-005 Add to basket from list requires auth (redirect to sign in)`<br>`e2e:home-navigation.spec.ts#E2E-001 Home renders, featured products, navigation, and basket redirects when signed out`<br>`e2e:WISHLIST.spec.ts#TC-WSH-01 Signed-out visitor to /wishlist is redirected to sign-in, including after sign-out` |
+| REQ-WSH-02 Add to wishlist | implemented | TC-JRN-04 (playwright), TC-WSH-05 (playwright), TC-WSH-06 (playwright), TC-WSH-07 (api), TC-WSH-08 (api), TC-WSH-09 (api), TC-WSH-10 (playwright) | `e2e:wishlist.spec.ts#C12 Add to wishlist open list and remove`<br>`e2e:WISHLIST-2.spec.ts#TC-WSH-10 Out-of-stock product can be wishlisted` |
+| REQ-WSH-03 List and remove | implemented | TC-JRN-04 (playwright), TC-WSH-10 (playwright), TC-WSH-11 (playwright), TC-WSH-12 (playwright), TC-WSH-13 (api) | `e2e:wishlist.spec.ts#C12 Add to wishlist open list and remove`<br>`e2e:WISHLIST-2.spec.ts#TC-WSH-10 Out-of-stock product can be wishlisted`<br>`e2e:WISHLIST-2.spec.ts#TC-WSH-11 Wishlist lists each item with name link, category, price and stock text` |
 | REQ-WSH-04 Move to basket | known-gap | TC-JRN-04 (playwright), TC-WSH-14 (playwright), TC-WSH-15 (playwright), TC-WSH-16 (playwright), TC-WSH-17 (playwright), TC-WSH-18 (playwright) | `e2e:wishlist.spec.ts#C12 Add to wishlist open list and remove` |
 
 ## Existing tests not linked to any case

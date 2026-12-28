@@ -8,6 +8,7 @@ layer: e2e
 mode: playwright
 effort: M
 risk: medium
+automation: ["e2e:WISHLIST-2.spec.ts#TC-WSH-11 Wishlist lists each item with name link, category, price and stock text"]
 grade: Rendering of name link, category, price and stock text, plus link navigation, must be verified in the browser against catalog data (no impact data).
 ---
 

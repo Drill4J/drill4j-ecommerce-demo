@@ -8,6 +8,7 @@ layer: e2e
 mode: playwright
 effort: M
 risk: high
+automation: ["e2e:WISHLIST.spec.ts#TC-WSH-01 Signed-out visitor to /wishlist is redirected to sign-in, including after sign-out"]
 grade: The auth redirect before and after sign-out is browser routing behaviour, and E2E-016 names only basket and account, not wishlist (no impact data).
 ---
 

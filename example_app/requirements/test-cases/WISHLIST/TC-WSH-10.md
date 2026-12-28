@@ -8,6 +8,7 @@ layer: e2e
 mode: playwright
 effort: S
 risk: medium
+automation: ["e2e:WISHLIST-2.spec.ts#TC-WSH-10 Out-of-stock product can be wishlisted"]
 grade: The enabled control on an out-of-stock product and the stock text in the wishlist are user-visible UI states (no impact data).
 ---
 

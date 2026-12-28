@@ -35,7 +35,7 @@ const DRILL_BUILD_VERSION_BACKEND =
   '0.2.1';
 
 // --- TMS traceability -------------------------------------------------------------------------------------------
-// Every test must carry one or more annotations { type: 'tms', description: '<TC key>' } (the key is created in git by the test designer).
+// Every test must carry one or more annotations { type: 'tms', description: '<TC key>' } (the key is created in git by the Test Case Writer).
 // The first key is the primary one: it is reported to Report Portal as testCaseId and sent to Drill4J in
 // details.metadata.reportPortalTms; all keys go to details.metadata.tmsCases. If TMS_MAP_FILE points at df/.state/tms-map.json
 // (written by tms-sync), keys are resolved to RP case ids; a key missing from the map fails the test loudly.

@@ -73,30 +73,6 @@ services:
       retries: 5
       start_period: 15s
 
-  # Kafka consumer (no HTTP API): js-unconverted-coverage -> sourcemap/AST lookup in Admin -> drill-raw-data.
-  # Kafka and Admin live in docker/drill4j; reach them via the host-published ports.
-  js-converter:
-    build:
-      # JS_AGENT_DIR: path to the Drill4J js-agent checkout (default: sibling of this repo)
-      context: ${JS_AGENT_DIR:-../../../js-agent}
-      dockerfile: Dockerfile
-    environment:
-      JS_AGENT_MODE: converter
-      # Kafka EXTERNAL listener published by docker/drill4j (advertised as host.docker.internal:29092).
-      DRILL_KAFKA_BOOTSTRAP_SERVERS: ${DRILL_KAFKA_BOOTSTRAP_SERVERS:-host.docker.internal:29092}
-      JS_UNCONVERTED_COVERAGE_TOPIC: ${JS_UNCONVERTED_COVERAGE_TOPIC:-js-unconverted-coverage}
-      DRILL_RAW_DATA_TOPIC: ${DRILL_RAW_DATA_TOPIC:-drill-raw-data}
-      JS_CONVERTER_GROUP_ID: ${JS_CONVERTER_GROUP_ID:-js-converter}
-      # Admin is used for GET /api/raw-data/sourcemap and /api/raw-data/js-ast.
-      DRILL_ADMIN_ADDRESS: ${DRILL_ADMIN_ADDRESS:-http://host.docker.internal:8090}
-      DRILL_API_URL: ${DRILL_API_URL:-http://host.docker.internal:8090/api}
-      DRILL_API_KEY: ${DRILL_API_KEY}
-      DEBUG: drill:*
-      DEBUG_LOG_LEVEL: "4"
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
-    restart: unless-stopped
-
   frontend:
     build:
       context: ../../example_app/frontend
@@ -109,10 +85,6 @@ services:
     depends_on:
       backend:
         condition: service_healthy
-      # Optional: the build upload goes to Admin, not to the converter.
-      js-converter:
-        condition: service_started
-        required: false
     environment:
       # Used by frontend container entrypoint to generate nginx reverse-proxy config at runtime.
       # These are upstream URLs as seen from inside the frontend container.

@@ -1,9 +1,10 @@
 import path from 'path';
 import dotenv from 'dotenv';
-import { writeFileSync } from 'fs';
+import { writeFileSync, readFileSync, existsSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { randomUUID, createHash } from 'crypto';
 import { test as baseTest, request as baseRequest } from '@playwright/test';
+import { ReportingApi } from '@reportportal/agent-js-playwright';
 import { createJsCoverageCollector, fetchDrillBuildInfo } from './js-coverage.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -32,6 +33,38 @@ const DRILL_BUILD_VERSION_BACKEND =
   process.env.DRILL_BUILD_VERSION_BACKEND?.trim() ||
   process.env.DRILL_BUILD_VERSION?.trim() ||
   '0.2.1';
+
+// --- TMS traceability -------------------------------------------------------------------------------------------
+// Every test must carry one or more annotations { type: 'tms', description: '<TC key>' } (the key is created in git by the test designer).
+// The first key is the primary one: it is reported to Report Portal as testCaseId and sent to Drill4J in
+// details.metadata.reportPortalTms; all keys go to details.metadata.tmsCases. If TMS_MAP_FILE points at df/.state/tms-map.json
+// (written by tms-sync), keys are resolved to RP case ids; a key missing from the map fails the test loudly.
+const TMS_MAP_FILE = process.env.TMS_MAP_FILE?.trim();
+const TMS_SYSTEM = { system: 'report-portal', project: process.env.RP_PROJECT?.trim() || 'default_personal', url: process.env.RP_ENDPOINT?.trim() || 'http://localhost:8585/api/v2' };
+let tmsMapCache;
+function tmsMap() {
+  if (tmsMapCache !== undefined) return tmsMapCache;
+  if (!TMS_MAP_FILE) return (tmsMapCache = null);
+  const file = path.resolve(process.cwd(), TMS_MAP_FILE);
+  if (!existsSync(file)) throw new Error(`TMS_MAP_FILE ${file} does not exist (run df/scripts/tms-sync.mjs)`);
+  return (tmsMapCache = JSON.parse(readFileSync(file, 'utf8')).cases || {});
+}
+export function getTmsKeys(testInfo) {
+  return testInfo.annotations.filter((a) => a.type === 'tms' && a.description).map((a) => a.description.trim());
+}
+function buildTmsMetadata(testInfo) {
+  const keys = getTmsKeys(testInfo);
+  if (keys.length === 0) {
+    throw new Error(`Test "${testInfo.title}" has no { type: 'tms', description: '<TC key>' } annotation (traceability is mandatory)`);
+  }
+  const map = tmsMap();
+  const cases = keys.map((key) => {
+    const rp = map?.[key];
+    if (map && !rp) throw new Error(`TC key ${key} (test "${testInfo.title}") is not in the TMS map; run tms-sync`);
+    return { key, ...(rp ? { id: rp.id, displayId: rp.displayId } : {}) };
+  });
+  return { ...TMS_SYSTEM, ...cases[0], name: testInfo.title, cases };
+}
 
 /** Frontend version for dashboard links; filled after drill-build-info fetch (or left unknown). */
 let frontendBuildVersionForDashboard = 'unknown';
@@ -118,6 +151,8 @@ export const test = baseTest.extend({
 
   forEachTest: [
     async ({ page, context }, use, testInfo) => {
+      testInfo.tms = buildTmsMetadata(testInfo);
+      ReportingApi.setTestCaseId(testInfo.tms.key);
       testInfo.drillTestDefinitionId = generateDefinitionId(testInfo);
       testInfo.sessionId = global.drill.sessionId;
       testInfo.drillTestLaunchId = randomUUID();
@@ -229,6 +264,8 @@ async function sendTestMetadata(apiAddress, apiKey, groupId, sessionId, testInfo
     titlePath: testInfo.titlePath.map((x) => normalizePath(x)),
     file: path.relative(__dirname, testInfo.file),
     name: normalizePath(testInfo.title),
+    reportPortalTms: testInfo.tms,
+    tmsCases: testInfo.tms?.cases,
   };
 
   const payload = {

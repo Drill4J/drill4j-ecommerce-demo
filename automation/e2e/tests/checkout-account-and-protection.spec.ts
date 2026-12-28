@@ -41,7 +41,7 @@ test.describe('Checkout, account, and access rules', () => {
     await page.context().clearCookies();
   });
 
-  test('E2E-009..013 Full checkout flow to confirmation; basket cleared', async ({ page }, testInfo) => {
+  test('E2E-009..013 Full checkout flow to confirmation; basket cleared', { annotation: [{ type: 'tms', description: 'TC-BSK-26' }, { type: 'tms', description: 'TC-JRN-01' }, { type: 'tms', description: 'TC-ORD-01' }] }, async ({ page }, testInfo) => {
     const user = createUniqueUser(testInfo);
     await signUp(page, user);
 
@@ -91,7 +91,7 @@ test.describe('Checkout, account, and access rules', () => {
     await expect(page.getByText('Your basket is empty.')).toBeVisible();
   });
 
-  test('E2E-014 Account shows signed-in email and orders list after placing an order', async ({ page }, testInfo) => {
+  test('E2E-014 Account shows signed-in email and orders list after placing an order', { annotation: [{ type: 'tms', description: 'TC-ACC-01' }] }, async ({ page }, testInfo) => {
     const user = createUniqueUser(testInfo);
     await signUp(page, user);
 
@@ -110,7 +110,7 @@ test.describe('Checkout, account, and access rules', () => {
     await expect(page.locator('.list-row')).toHaveCount(1);
   });
 
-  test('E2E-015 Basket and orders are user-scoped (User A vs User B)', async ({ page }, testInfo) => {
+  test('E2E-015 Basket and orders are user-scoped (User A vs User B)', { annotation: [{ type: 'tms', description: 'TC-ACC-01' }] }, async ({ page }, testInfo) => {
     const userA = createUniqueUser(testInfo);
     await signUp(page, userA);
     await placeOrderViaUi(page, {
@@ -137,7 +137,7 @@ test.describe('Checkout, account, and access rules', () => {
     await expect(page.getByText('You have no orders yet.')).toBeVisible();
   });
 
-  test('E2E-016 Protected routes redirect to sign-in when signed out (basket + account)', async ({ page }) => {
+  test('E2E-016 Protected routes redirect to sign-in when signed out (basket + account)', { annotation: [{ type: 'tms', description: 'TC-ACC-04' }, { type: 'tms', description: 'TC-AUT-20' }, { type: 'tms', description: 'TC-BSK-01' }, { type: 'tms', description: 'TC-JRN-08' }] }, async ({ page }) => {
     await page.goto('/basket');
     await expect(page).toHaveURL(/\/signin$/);
     await expect(page.getByRole('heading', { name: 'Sign in' })).toBeVisible();
@@ -147,7 +147,7 @@ test.describe('Checkout, account, and access rules', () => {
     await expect(page.getByRole('heading', { name: 'Sign in' })).toBeVisible();
   });
 
-  test('C3 Checkout with in-stock basket places COD order', async ({ page }, testInfo) => {
+  test('C3 Checkout with in-stock basket places COD order', { annotation: [{ type: 'tms', description: 'TC-BSK-26' }, { type: 'tms', description: 'TC-ORD-01' }] }, async ({ page }, testInfo) => {
     const user = createUniqueUser(testInfo);
     await signUp(page, user);
     await placeOrderViaUi(page, {
@@ -161,7 +161,7 @@ test.describe('Checkout, account, and access rules', () => {
     await expect(page.getByText('Payment method: CASH_ON_DELIVERY')).toBeVisible();
   });
 
-  test('C4 Enter valid promo SAVE10 and place discounted order', async ({ page }, testInfo) => {
+  test('C4 Enter valid promo SAVE10 and place discounted order', { annotation: [{ type: 'tms', description: 'TC-CHK-24' }] }, async ({ page }, testInfo) => {
     const user = createUniqueUser(testInfo);
     await signUp(page, user);
 
@@ -192,7 +192,7 @@ test.describe('Checkout, account, and access rules', () => {
     await expect(page.getByRole('heading', { name: 'Order confirmed' })).toBeVisible();
   });
 
-  test('C5 Checkout review shows Austin delivery fee', async ({ page }, testInfo) => {
+  test('C5 Checkout review shows Austin delivery fee', { annotation: [{ type: 'tms', description: 'TC-CHK-15' }] }, async ({ page }, testInfo) => {
     const user = createUniqueUser(testInfo);
     await signUp(page, user);
 
@@ -212,7 +212,7 @@ test.describe('Checkout, account, and access rules', () => {
     await expect(page.getByText(/Delivery fee:\s*\$5\.00/)).toBeVisible();
   });
 
-  test('C6 Save address on Account and place order with saved address', async ({ page }, testInfo) => {
+  test('C6 Save address on Account and place order with saved address', { annotation: [{ type: 'tms', description: 'TC-ACC-15' }, { type: 'tms', description: 'TC-JRN-03' }] }, async ({ page }, testInfo) => {
     const user = createUniqueUser(testInfo);
     await signUp(page, user);
 
@@ -250,7 +250,7 @@ test.describe('Checkout, account, and access rules', () => {
     await expect(page.getByRole('heading', { name: 'Order confirmed' })).toBeVisible();
   });
 
-  test('C7 Place COD order then cancel from Account', async ({ page }, testInfo) => {
+  test('C7 Place COD order then cancel from Account', { annotation: [{ type: 'tms', description: 'TC-JRN-05' }, { type: 'tms', description: 'TC-ORD-12' }] }, async ({ page }, testInfo) => {
     const user = createUniqueUser(testInfo);
     await signUp(page, user);
     await placeOrderViaUi(page, {
@@ -270,7 +270,7 @@ test.describe('Checkout, account, and access rules', () => {
     await expect(page.getByRole('button', { name: 'Cancel order' })).toHaveCount(0);
   });
 
-  test('C8 Reorder in-stock order updates basket', async ({ page }, testInfo) => {
+  test('C8 Reorder in-stock order updates basket', { annotation: [{ type: 'tms', description: 'TC-JRN-05' }, { type: 'tms', description: 'TC-ORD-18' }] }, async ({ page }, testInfo) => {
     const user = createUniqueUser(testInfo);
     await signUp(page, user);
     await placeOrderViaUi(page, {

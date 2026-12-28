@@ -7,7 +7,7 @@ test.describe('Wishlist', () => {
     await page.context().clearCookies();
   });
 
-  test('C12 Add to wishlist open list and remove', async ({ page }, testInfo) => {
+  test('C12 Add to wishlist open list and remove', { annotation: [{ type: 'tms', description: 'TC-JRN-04' }, { type: 'tms', description: 'TC-WSH-06' }, { type: 'tms', description: 'TC-WSH-12' }] }, async ({ page }, testInfo) => {
     const user = createUniqueUser(testInfo);
     await signUp(page, user);
 

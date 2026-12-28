@@ -13,7 +13,7 @@ test.describe('Products & basket', () => {
     await page.context().clearCookies();
   });
 
-  test('E2E-004 Product list shows cards and opens details', async ({ page }) => {
+  test('E2E-004 Product list shows cards and opens details', { annotation: [{ type: 'tms', description: 'TC-CAT-01' }] }, async ({ page }) => {
     await page.goto('/products');
     await expect(page.getByRole('heading', { name: 'Products' })).toBeVisible();
 
@@ -29,7 +29,7 @@ test.describe('Products & basket', () => {
     await expect(page.getByText(/In stock|Out of stock/)).toBeVisible();
   });
 
-  test('E2E-005 Add to basket from list requires auth (redirect to sign in)', async ({ page }) => {
+  test('E2E-005 Add to basket from list requires auth (redirect to sign in)', { annotation: [{ type: 'tms', description: 'TC-CAT-18' }, { type: 'tms', description: 'TC-JRN-08' }] }, async ({ page }) => {
     await page.goto('/products');
     await expect(page.getByRole('heading', { name: 'Products' })).toBeVisible();
     const firstCard = page.locator('article.product-card').first();
@@ -37,7 +37,7 @@ test.describe('Products & basket', () => {
     await expect(page).toHaveURL(/\/signin$/);
   });
 
-  test('E2E-006 Add to basket from list as signed-in user; basket shows item and totals', async ({ page }, testInfo) => {
+  test('E2E-006 Add to basket from list as signed-in user; basket shows item and totals', { annotation: [{ type: 'tms', description: 'TC-BSK-06' }, { type: 'tms', description: 'TC-CAT-19' }] }, async ({ page }, testInfo) => {
     const user = createUniqueUser(testInfo);
     await signUp(page, user);
 
@@ -50,7 +50,7 @@ test.describe('Products & basket', () => {
     await expect(page.getByText('Subtotal:')).toBeVisible();
   });
 
-  test('E2E-007 Product details: set quantity and add to basket', async ({ page }, testInfo) => {
+  test('E2E-007 Product details: set quantity and add to basket', { annotation: [{ type: 'tms', description: 'TC-CAT-25' }] }, async ({ page }, testInfo) => {
     const user = createUniqueUser(testInfo);
     await signUp(page, user);
 
@@ -67,7 +67,7 @@ test.describe('Products & basket', () => {
     await expect(page.locator('.list-row input[type="number"]')).toHaveValue('2');
   });
 
-  test('E2E-008 Basket update/remove updates UI', async ({ page }, testInfo) => {
+  test('E2E-008 Basket update/remove updates UI', { annotation: [{ type: 'tms', description: 'TC-BSK-11' }, { type: 'tms', description: 'TC-BSK-14' }] }, async ({ page }, testInfo) => {
     const user = createUniqueUser(testInfo);
     await signUp(page, user);
 
@@ -86,7 +86,7 @@ test.describe('Products & basket', () => {
     await expect(page.getByText('Your basket is empty.')).toBeVisible();
   });
 
-  test('C1 Select category filter updates product list', async ({ page }) => {
+  test('C1 Select category filter updates product list', { annotation: [{ type: 'tms', description: 'TC-CAT-13' }] }, async ({ page }) => {
     await page.goto('/products');
     await expect(page.getByRole('heading', { name: 'Products' })).toBeVisible();
     await expect(page.locator('article.product-card').first()).toBeVisible();
@@ -100,7 +100,7 @@ test.describe('Products & basket', () => {
     await expect(cards.filter({ hasNotText: 'Gaming' })).toHaveCount(0);
   });
 
-  test('C2 Add valid quantity within stock from product details', async ({ page }, testInfo) => {
+  test('C2 Add valid quantity within stock from product details', { annotation: [{ type: 'tms', description: 'TC-CAT-25' }] }, async ({ page }, testInfo) => {
     const user = createUniqueUser(testInfo);
     await signUp(page, user);
     await page.goto('/products');

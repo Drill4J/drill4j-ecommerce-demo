@@ -7,7 +7,7 @@ test.describe('Authentication', () => {
     await page.context().clearCookies();
   });
 
-  test('E2E-002 Sign up and sign in (web)', async ({ page }, testInfo) => {
+  test('E2E-002 Sign up and sign in (web)', { annotation: [{ type: 'tms', description: 'TC-AUT-15' }, { type: 'tms', description: 'TC-AUT-16' }, { type: 'tms', description: 'TC-JRN-01' }] }, async ({ page }, testInfo) => {
     const user = createUniqueUser(testInfo);
     await signUp(page, user);
     await signOutViaHeader(page);
@@ -15,7 +15,7 @@ test.describe('Authentication', () => {
     await expect(page.getByRole('link', { name: new RegExp(user.email) })).toBeVisible();
   });
 
-  test('E2E-003 Duplicate sign up is rejected', async ({ page }, testInfo) => {
+  test('E2E-003 Duplicate sign up is rejected', { annotation: [{ type: 'tms', description: 'TC-AUT-18' }] }, async ({ page }, testInfo) => {
     const user = createUniqueUser(testInfo);
     await signUp(page, user);
     await signOutViaHeader(page);
@@ -29,7 +29,7 @@ test.describe('Authentication', () => {
     await expect(page.getByRole('heading', { name: 'Create account' })).toBeVisible();
   });
 
-  test('C10 Change password sign out and sign in with new password', async ({ page }, testInfo) => {
+  test('C10 Change password sign out and sign in with new password', { annotation: [{ type: 'tms', description: 'TC-ACC-16' }, { type: 'tms', description: 'TC-JRN-09' }] }, async ({ page }, testInfo) => {
     const user = createUniqueUser(testInfo);
     await signUp(page, user);
     const newPassword = 'N3w_P@ssw0rd_456!';
@@ -47,7 +47,7 @@ test.describe('Authentication', () => {
     await expect(page.getByRole('link', { name: new RegExp(user.email) })).toBeVisible();
   });
 
-  test('C11 Signup with valid credentials under new rules', async ({ page }, testInfo) => {
+  test('C11 Signup with valid credentials under new rules', { annotation: [{ type: 'tms', description: 'TC-AUT-15' }] }, async ({ page }, testInfo) => {
     const user = createUniqueUser(testInfo);
     await signUp(page, user);
     await expect(page).toHaveURL(/\/products$/);

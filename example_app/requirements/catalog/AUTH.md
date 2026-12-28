@@ -38,7 +38,7 @@
   - The `access_token` cookie max-age equals the token lifetime.
 - **Source:** FR-7.4
 - **Layers:** unit
-- **Status:** deviation
+- **Status:** known-gap
 - **Drift:** DRIFT-028
 
 ### REQ-AUT-05 Token verification
@@ -68,7 +68,7 @@
   - Sign out deletes the cookie, the header shows "Sign in" and the basket view is cleared.
 - **Source:** FR-7.4
 - **Layers:** e2e
-- **Status:** deviation
+- **Status:** known-gap
 - **Drift:** DRIFT-004
 
 ### REQ-AUT-08 Route protection
@@ -78,7 +78,7 @@
   - An expired or rejected token (401) signs the user out and redirects.
 - **Source:** FR-7.5, E2E-016
 - **Layers:** e2e
-- **Status:** deviation
+- **Status:** known-gap
 - **Drift:** DRIFT-019
 
 ### REQ-AUT-09 Backend authentication
@@ -90,5 +90,5 @@
   - CORS preflight `OPTIONS` is not authenticated.
 - **Source:** FR-7.3, FR-7.5, NFR-5
 - **Layers:** unit, api, integration
-- **Status:** deviation
+- **Status:** known-gap
 - **Drift:** DRIFT-020, DRIFT-037

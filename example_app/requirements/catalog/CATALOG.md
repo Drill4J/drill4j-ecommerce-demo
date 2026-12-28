@@ -20,7 +20,7 @@
   - `GET /products` exposes the total count (response header `X-Total-Count`) so clients can detect the last page.
 - **Source:** FR-2, code-only
 - **Layers:** api, e2e
-- **Status:** deviation
+- **Status:** known-gap
 - **Drift:** DRIFT-010
 
 ### REQ-CAT-03 Search
@@ -44,7 +44,7 @@
   - An empty result shows "No products found.".
 - **Source:** user-flow 5, C1
 - **Layers:** unit, api, e2e
-- **Status:** deviation
+- **Status:** known-gap
 - **Drift:** DRIFT-011
 
 ### REQ-CAT-05 Add to basket from the list
@@ -55,7 +55,7 @@
   - A rejected add (for example stock limit) shows a visible error.
 - **Source:** FR-2, FR-7.5, E2E-005
 - **Layers:** e2e
-- **Status:** deviation
+- **Status:** known-gap
 - **Drift:** DRIFT-005
 
 ### REQ-CAT-06 Seed data contract
@@ -90,7 +90,7 @@
   - A quantity above available stock shows the rejection message.
 - **Source:** FR-3, user-flow 6, E2E-007, C2
 - **Layers:** e2e
-- **Status:** deviation
+- **Status:** known-gap
 - **Drift:** DRIFT-005, DRIFT-012
 
 ### REQ-PRD-03 Products API

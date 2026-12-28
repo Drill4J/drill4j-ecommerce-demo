@@ -22,9 +22,10 @@ test.describe('Products & basket', () => {
     await expect(firstCard.getByRole('heading')).toBeVisible();
     await expect(firstCard.locator('.price')).toBeVisible();
 
+    const cardName = (await firstCard.getByRole('heading').innerText()).trim();
     await firstCard.getByRole('link', { name: 'Details' }).click();
     await expect(page).toHaveURL(/\/products\/.+/);
-    await expect(page.getByRole('heading').first()).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(cardName);
     await expect(page.getByText(/In stock|Out of stock/)).toBeVisible();
   });
 
@@ -93,13 +94,10 @@ test.describe('Products & basket', () => {
     await page.getByRole('button', { name: 'Gaming', exact: true }).click();
     await expect(page.getByRole('button', { name: 'Gaming', exact: true })).toHaveAttribute('aria-pressed', 'true');
 
+    // Gaming has 4 products in the seed (REQ-CAT-06); the count assertion waits for the filtered list.
     const cards = page.locator('article.product-card');
-    await expect(cards.first()).toBeVisible();
-    const count = await cards.count();
-    expect(count).toBeGreaterThan(0);
-    for (let i = 0; i < count; i++) {
-      await expect(cards.nth(i)).toContainText('Gaming');
-    }
+    await expect(cards).toHaveCount(4);
+    await expect(cards.filter({ hasNotText: 'Gaming' })).toHaveCount(0);
   });
 
   test('C2 Add valid quantity within stock from product details', async ({ page }, testInfo) => {
@@ -108,12 +106,13 @@ test.describe('Products & basket', () => {
     await page.goto('/products');
     const card = page.locator('article.product-card').first();
     await card.getByRole('link', { name: 'Details' }).click();
-    const qty = page.locator('input[type="number"]').first();
-    if (await qty.count()) {
-      await qty.fill('2');
-    }
+    await expect(page).toHaveURL(/\/products\/[^/]+$/);
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    const qty = page.getByLabel('Quantity');
+    await qty.fill('2');
+    await expect(qty).toHaveValue('2');
     await page.getByRole('button', { name: /add to basket/i }).click();
     await openBasket(page);
-    await expect(page.locator('.list-row').first()).toBeVisible();
+    await expect(page.locator('.list-row input[type="number"]').first()).toHaveValue('2');
   });
 });

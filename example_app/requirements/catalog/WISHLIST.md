@@ -38,5 +38,5 @@
   - The control is disabled for out-of-stock items.
 - **Source:** user-flow 14
 - **Layers:** e2e
-- **Status:** deviation
+- **Status:** known-gap
 - **Drift:** DRIFT-026, DRIFT-012

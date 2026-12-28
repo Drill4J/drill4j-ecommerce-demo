@@ -59,7 +59,7 @@
   - Place order and checkout preview re-validate quantity against stock; a failure leaves the basket intact and creates no order.
 - **Source:** user-flow 6, C2
 - **Layers:** unit, api, e2e
-- **Status:** deviation
+- **Status:** known-gap
 - **Drift:** DRIFT-006
 
 ### REQ-BSK-07 Basket is per user
@@ -69,7 +69,7 @@
   - The UI reloads the basket after sign-in and clears it on sign-out without a page reload.
 - **Source:** FR-7.5, E2E-015
 - **Layers:** api, e2e
-- **Status:** deviation
+- **Status:** known-gap
 - **Drift:** DRIFT-004
 
 ### REQ-BSK-08 Basket errors are visible
@@ -78,7 +78,7 @@
   - Add, update and remove failures (stock limit, network, 4xx/5xx) show a message next to the action; state is not silently reverted.
 - **Source:** user-flow 6, NFR-4
 - **Layers:** e2e
-- **Status:** deviation
+- **Status:** known-gap
 - **Drift:** DRIFT-005
 
 ### REQ-BSK-09 Start checkout

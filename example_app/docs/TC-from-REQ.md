@@ -1,3 +1,5 @@
+> **Superseded.** The requirement catalog in `requirements/catalog/` is the source of truth; this document predates it and is known to be stale (see `requirements/DRIFT.md`, DRIFT-034). It will be regenerated from the catalog by the Test Designer role.
+
 # Test cases from requirements (example_app)
 
 Derived from:

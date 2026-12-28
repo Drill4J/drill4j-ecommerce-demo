@@ -33,9 +33,8 @@ export async function signIn(page: Page, user: TestUser) {
 
 export async function signOutViaHeader(page: Page) {
   const signOutButton = page.getByRole('button', { name: 'Sign out' });
-  if (await signOutButton.isVisible()) {
-    await signOutButton.click();
-  }
+  await expect(signOutButton).toBeVisible();
+  await signOutButton.click();
   await expect(page.getByRole('link', { name: 'Sign in' })).toBeVisible();
 }
 
@@ -58,7 +57,11 @@ export async function addFirstProductToBasketFromList(page: Page) {
   await openProducts(page);
   const card = await firstProductCard(page);
   const name = await card.getByRole('heading').first().innerText();
+  const added = page.waitForResponse(
+    r => r.url().includes('/basket/items') && r.request().method() === 'POST' && r.ok(),
+  );
   await card.getByRole('button', { name: 'Add to basket' }).click();
+  await added;
   return { name };
 }
 

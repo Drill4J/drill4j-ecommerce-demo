@@ -4,6 +4,7 @@ import com.example.ecommerce.auth.AuthClient;
 import com.example.ecommerce.auth.AuthPrincipal;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -11,6 +12,8 @@ import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMock
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.test.web.servlet.MockMvc;
+
+import java.util.UUID;
 
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.when;
@@ -25,7 +28,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @Tag("api")
 class OrderFlowIntegrationTest {
 
-    private static final AuthPrincipal PRINCIPAL = new AuthPrincipal("u-1", "user@example.com");
+    // unique user per test: services keep in-memory state, so a shared principal made results depend on test order
+    private AuthPrincipal principal;
 
     @Autowired
     private MockMvc mockMvc;
@@ -36,9 +40,15 @@ class OrderFlowIntegrationTest {
     @MockBean
     private AuthClient authClient;
 
+    @BeforeEach
+    void newUser() {
+        String id = "u-" + UUID.randomUUID();
+        principal = new AuthPrincipal(id, id + "@example.com");
+    }
+
     @Test
     void shouldAddItemAndPlaceCodOrder() throws Exception {
-        when(authClient.verify(anyString())).thenReturn(PRINCIPAL);
+        when(authClient.verify(anyString())).thenReturn(principal);
 
         mockMvc.perform(post("/api/v1/basket/items")
                         .header("Authorization", "Bearer test")
@@ -296,7 +306,7 @@ class OrderFlowIntegrationTest {
 
     @Test
     void shouldUpdateBasketQuantity() throws Exception {
-        when(authClient.verify(anyString())).thenReturn(PRINCIPAL);
+        when(authClient.verify(anyString())).thenReturn(principal);
 
         mockMvc.perform(post("/api/v1/basket/items")
                         .header("Authorization", "Bearer test")

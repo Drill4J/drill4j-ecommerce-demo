@@ -73,7 +73,7 @@ test.describe('Checkout, account, and access rules', () => {
     // E2E-012 Review
     await expect(page.getByRole('heading', { name: 'Review your order' })).toBeVisible();
     await expect(page.getByText(/Payment:/)).toBeVisible();
-    await expect(page.getByText(/Total:/)).toBeVisible();
+    await expect(page.getByText(/Total: \$\d+\.\d{2}/)).toBeVisible();
 
     // E2E-013 Place order + confirmation
     const placeOrderButton = page.getByRole('button', { name: 'Place order' });
@@ -83,8 +83,9 @@ test.describe('Checkout, account, and access rules', () => {
     await expect(page).toHaveURL(/\/checkout\/success\/.+/);
     await expect(page.getByRole('heading', { name: 'Order confirmed' })).toBeVisible();
     await expect(page.getByText(/Order ID:/)).toBeVisible();
-    await expect(page.getByText(/Status:/)).toBeVisible();
-    await expect(page.getByText(/Payment method:/)).toBeVisible();
+    await expect(page.getByText('Status: PLACED_COD')).toBeVisible();
+    await expect(page.getByText('Payment method: CASH_ON_DELIVERY')).toBeVisible();
+    await expect(page.getByText(/Total: \$\d+\.\d{2}/)).toBeVisible();
 
     await page.getByRole('link', { name: /Basket \(\d+\)/ }).click();
     await expect(page.getByText('Your basket is empty.')).toBeVisible();
@@ -120,6 +121,9 @@ test.describe('Checkout, account, and access rules', () => {
       postalCode: '11111',
     });
 
+    // leave an item in A's basket so the scoping check below is not vacuous
+    await addFirstProductToBasketFromList(page);
+    await expect(page.getByRole('link', { name: 'Basket (1)' })).toBeVisible();
     await signOutViaHeader(page);
 
     const userB = createUniqueUser(testInfo);
@@ -153,7 +157,8 @@ test.describe('Checkout, account, and access rules', () => {
       city: 'Austin',
       postalCode: '73301',
     });
-    await expect(page.getByText(/PLACED_COD|Cash on Delivery|CASH_ON_DELIVERY/i).first()).toBeVisible();
+    await expect(page.getByText('Status: PLACED_COD')).toBeVisible();
+    await expect(page.getByText('Payment method: CASH_ON_DELIVERY')).toBeVisible();
   });
 
   test('C4 Enter valid promo SAVE10 and place discounted order', async ({ page }, testInfo) => {

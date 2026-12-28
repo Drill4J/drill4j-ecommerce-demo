@@ -25,7 +25,7 @@ test.describe('Authentication', () => {
     await page.getByLabel('Password').fill(user.password);
     await page.getByRole('button', { name: 'Sign up' }).click();
 
-    await expect(page.locator('p.error')).toBeVisible();
+    await expect(page.locator('p.error')).toContainText('already registered');
     await expect(page.getByRole('heading', { name: 'Create account' })).toBeVisible();
   });
 

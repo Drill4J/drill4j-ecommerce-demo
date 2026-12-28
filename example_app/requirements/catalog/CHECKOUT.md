@@ -7,7 +7,7 @@
   - A direct visit to `/checkout` with an empty basket shows "Your basket is empty. Add products before checkout." only after the basket has loaded.
 - **Source:** FR-5
 - **Layers:** e2e
-- **Status:** deviation
+- **Status:** known-gap
 - **Drift:** DRIFT-007, DRIFT-016
 
 ### REQ-CHK-02 Shipping information
@@ -18,7 +18,7 @@
   - Server error text is shown in the form.
 - **Source:** FR-5.1, E2E-010, NFR-4
 - **Layers:** api, e2e
-- **Status:** deviation
+- **Status:** known-gap
 - **Drift:** DRIFT-009, DRIFT-037
 
 ### REQ-CHK-03 Saved address at checkout
@@ -70,7 +70,7 @@
   - The code that was applied (not the current input text) is the one sent on Place order; an invalid code shows an error and does not change the charged total.
 - **Source:** user-flow 7, C4
 - **Layers:** unit, api, e2e
-- **Status:** deviation
+- **Status:** known-gap
 - **Drift:** DRIFT-003, DRIFT-013
 
 ### REQ-CHK-08 Delivery fee
@@ -112,7 +112,7 @@
   - Placement completes without artificial delay or simulated payment authorization text.
 - **Source:** FR-5.4, NFR-3, user-flow 3
 - **Layers:** unit, api, e2e
-- **Status:** deviation
+- **Status:** known-gap
 - **Drift:** DRIFT-006, DRIFT-015
 
 ### REQ-CHK-12 Address resolution

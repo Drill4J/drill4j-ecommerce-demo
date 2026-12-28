@@ -1,3 +1,5 @@
+> **Superseded.** The requirement catalog in `requirements/catalog/` is the source of truth; this document predates it and is known to be stale (see `requirements/DRIFT.md`, DRIFT-034). It will be regenerated from the catalog by the Test Designer role.
+
 # E2E Test Plan (UI Click-Through)
 
 This document defines **end-to-end (E2E) tests** where a user interacts with the **real UI** (clicking, typing, navigating) to validate core functional requirements.

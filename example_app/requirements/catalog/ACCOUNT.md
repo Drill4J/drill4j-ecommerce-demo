@@ -8,7 +8,7 @@
   - Action errors (cancel, reorder, address, password) are shown without replacing the orders list.
 - **Source:** FR-9, E2E-014
 - **Layers:** e2e
-- **Status:** deviation
+- **Status:** known-gap
 - **Drift:** DRIFT-014
 
 ### REQ-ACC-02 Saved addresses
@@ -20,7 +20,7 @@
   - The Account page shows a "Default" tag.
 - **Source:** user-flow 9, C6
 - **Layers:** unit, api, e2e
-- **Status:** deviation
+- **Status:** implemented
 - **Drift:** DRIFT-025
 
 ### REQ-ACC-03 Change password
@@ -30,5 +30,5 @@
   - Wrong current password: 400 "Current password is incorrect"; new equals current: 400 "New password must be different..."; weak new password: 400 per policy; no or invalid token: 401.
 - **Source:** user-flow 13, C10
 - **Layers:** unit, api, e2e
-- **Status:** deviation
+- **Status:** known-gap
 - **Drift:** DRIFT-028

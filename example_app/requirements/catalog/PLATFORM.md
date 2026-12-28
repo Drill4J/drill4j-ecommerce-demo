@@ -15,7 +15,7 @@
   - The setup guide includes starting `auth` before protected backend calls.
 - **Source:** NFR-8
 - **Layers:** manual
-- **Status:** deviation
+- **Status:** known-gap
 - **Drift:** DRIFT-018
 
 ### REQ-PLT-03 CORS
@@ -34,7 +34,7 @@
   - `AUTH_JWT_SECRET` overrides the secret; a development default may exist but the service logs a warning when it is used.
 - **Source:** NFR-5
 - **Layers:** unit
-- **Status:** deviation
+- **Status:** known-gap
 - **Drift:** DRIFT-023
 
 ### REQ-PLT-05 Error contracts
@@ -45,7 +45,7 @@
   - Unknown product, basket item, order, address, wishlist item return 404.
 - **Source:** NFR-3, NFR-5
 - **Layers:** api
-- **Status:** deviation
+- **Status:** known-gap
 - **Drift:** DRIFT-020
 
 ### REQ-PLT-06 Atomic order creation
@@ -54,7 +54,7 @@
   - All validation precedes persistence; a rejected request leaves orders and basket unchanged; creation and basket clearing are not interleaved by concurrent requests of the same user.
 - **Source:** NFR-3
 - **Layers:** unit, integration
-- **Status:** deviation
+- **Status:** known-gap
 - **Drift:** DRIFT-027
 
 ### REQ-PLT-07 Structured logging
@@ -63,7 +63,7 @@
   - JSON log lines with fields `event`, `userId` and, where known, `orderId` for `basket.updated`, `checkout.attempted`, `order.placed`.
 - **Source:** NFR-7
 - **Layers:** integration
-- **Status:** deviation
+- **Status:** known-gap
 - **Drift:** DRIFT-021
 
 ### REQ-PLT-08 API contract
@@ -73,7 +73,7 @@
   - `docs/api-reference.md` matches it.
 - **Source:** NFR-6
 - **Layers:** api
-- **Status:** deviation
+- **Status:** known-gap
 - **Drift:** DRIFT-022, DRIFT-017
 
 ### REQ-PLT-09 Performance targets
@@ -83,7 +83,7 @@
   - After a basket update the UI reflects the server result within 300 ms (p95) of the API response.
 - **Source:** NFR-2
 - **Layers:** api, e2e
-- **Status:** deviation
+- **Status:** known-gap
 - **Drift:** DRIFT-027
 
 ### REQ-PLT-10 Automated test coverage
@@ -93,7 +93,7 @@
   - A coverage threshold is set in the quality gate (defined in the implementation plan, Phase 6).
 - **Source:** NFR-6
 - **Layers:** unit, api
-- **Status:** deviation
+- **Status:** known-gap
 - **Drift:** DRIFT-027, DRIFT-037
 
 ### REQ-PLT-11 Form errors are visible
@@ -102,7 +102,7 @@
   - Each form (sign-in, sign-up, checkout, address, password) renders its error text inside the form container.
 - **Source:** NFR-4
 - **Layers:** e2e
-- **Status:** deviation
+- **Status:** known-gap
 - **Drift:** DRIFT-027
 
 ### REQ-PLT-12 In-memory state

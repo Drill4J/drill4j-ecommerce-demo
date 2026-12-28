@@ -14,7 +14,7 @@ test.describe('Home & navigation', () => {
     await expect(page.getByRole('heading', { name: 'Featured products' })).toBeVisible();
 
     const featuredCards = page.locator('article.product-card');
-    await expect(featuredCards).toHaveCount(8);
+    await expect.poll(() => featuredCards.count()).toBeGreaterThanOrEqual(4); // REQ-HOME-02: at least 4
 
     await page.getByRole('link', { name: 'Products', exact: true }).click();
     await expect(page.getByRole('heading', { name: 'Products' })).toBeVisible();
@@ -31,7 +31,7 @@ test.describe('Home & navigation', () => {
     await page.goto('/');
     await expect(page.getByRole('heading', { name: 'Featured products' })).toBeVisible();
     const featuredCards = page.locator('article.product-card');
-    await expect(featuredCards).toHaveCount(8);
+    await expect.poll(() => featuredCards.count()).toBeGreaterThanOrEqual(4); // REQ-HOME-02: at least 4
     await expect(featuredCards.first()).toBeVisible();
   });
 });

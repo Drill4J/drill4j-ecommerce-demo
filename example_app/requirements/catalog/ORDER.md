@@ -9,7 +9,7 @@
   - A user cannot load another user's order (error shown).
 - **Source:** FR-6, user-flow 4, E2E-015
 - **Layers:** e2e
-- **Status:** deviation
+- **Status:** known-gap
 - **Drift:** DRIFT-008
 
 ### REQ-ORD-02 Order read APIs
@@ -30,7 +30,7 @@
   - A failed cancel shows a message next to the action and keeps the orders list visible.
 - **Source:** user-flow 10, C7
 - **Layers:** unit, api, e2e
-- **Status:** deviation
+- **Status:** known-gap
 - **Drift:** DRIFT-003, DRIFT-014
 
 ### REQ-ORD-04 Reorder
@@ -43,5 +43,5 @@
   - Unknown or foreign order returns 404.
 - **Source:** user-flow 11, C8
 - **Layers:** unit, api, e2e
-- **Status:** deviation
+- **Status:** known-gap
 - **Drift:** DRIFT-002, DRIFT-024

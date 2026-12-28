@@ -77,7 +77,8 @@ services:
   # Kafka and Admin live in docker/drill4j; reach them via the host-published ports.
   js-converter:
     build:
-      context: ../../../js-agent
+      # JS_AGENT_DIR: path to the Drill4J js-agent checkout (default: sibling of this repo)
+      context: ${JS_AGENT_DIR:-../../../js-agent}
       dockerfile: Dockerfile
     environment:
       JS_AGENT_MODE: converter
@@ -98,8 +99,11 @@ services:
 
   frontend:
     build:
-      context: ../../..
-      dockerfile: ecommerce-demo-javascript/example_app/frontend/Dockerfile
+      context: ../../example_app/frontend
+      dockerfile: Dockerfile
+      additional_contexts:
+        # JS_PARSER_DIR: path to the Drill4J js-parser checkout, built (dist/) on the host (default: sibling of this repo)
+        jsparser: ${JS_PARSER_DIR:-../../../js-parser}
     ports:
       - "${FRONTEND_HOST_PORT:-80}:80"
     depends_on:
